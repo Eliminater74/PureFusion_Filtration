@@ -661,18 +661,7 @@ var fbptips=[
 '<br/>&nbsp;<b>FBP Tip</b>: Did you know you can hide the annoying buttons such as Watch, Gaming, Groups, Marketplace etc in the bar at the top of the page?  To do so, look under the Top Nav Bar Options heading on the FBP options screen.'
 ];
 
-var fbpoptshtml= '<div style="float:left;"><table style="top:0px;margin-left:4px;"><tr>'+
-'<td valign="top"><a title="www.fbpurity.com" href="https://www.fbpurity.com"></a></td>'+ //removed image logo as its blocked by FB's CSP Rules: <img width="100" height="100" border="0" alt="F.B. Purity Logo" src="https://sites.google.com/site/st333v/fbp-1/fbp-ghost-lid-icon-100x100.png">
-'<td width="800" valign="top">' +
-'<h2 style="display:inline" class="uiHeaderTitle">F.B. Purity ' + fbpVersion + ' Options</h2>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' +
-'<table cellpadding="0" cellspacing="0" style="margin-top:3px;width:100%"><tr><td><a target="_blank" title="The Home of the FB Purity browser extension" href="https://www.fbpurity.com">FBP Website</a> | <a title="Get the latest news about F.B. Purity" target="_blank" href="https://news.fbpurity.com">News</a> | <a title="Learn how to use F.B. Purity" target="_blank" href="https://user-guide.fbpurity.com">User Guide</a> | <a title="Get Help with F.B. Purity via the FAQ ( Frequently Asked Questions )" target="_blank" href="https://faq.fbpurity.com">FAQ / Help Page</a> | <a title="Become a fan of FB Purity and get the latest FBP news directly in your newsfeed" target="_blank" href="https://fans.fbpurity.com">Fan Page</a> | <a title="Get in touch" target="_blank" href="https://contact.fbpurity.com">Contact</a> | <a title="Donate to FB Purity and help support the project" target="_blank" href="https://donate.fbpurity.com/">Donate</a></td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><nobr>[ <a id="closeoptslink" title="Close Options Screen" href="javascript:;"><b>X</b></a> ]</nobr></td></tr></table>'+
-'<table style="margin-bottom:-20px"><tr><td><a target="_blank" href="https://www.fbpurity.com/install.htm?v=' + fbpVersion.split(/v/)[1] + '">Check for latest version of FBP</a> &nbsp;&nbsp;|&nbsp;&nbsp; "Like" the <a target="_blank" title="" href="https://fans.fbpurity.com">FB Purity Fan Page</a>.</td><td><iframe src="https://www.facebook.com/plugins/likebox.php?href=http%3A%2F%2Fwww.facebook.com%2F' + FBPFanPageURL + '&amp;width=292&amp;colorscheme=light&amp;show_faces=true&amp;stream=false&amp;header=false&amp;height=62&amp;ref=FBP_OPTIONS_SCREEN" scrolling="no" frameborder="0" marginwidth="0" style="border:none; overflow:hidden; width:250px; height:67px;" allowTransparency="true"></iframe></td></tr></table></td>'+
-'<td><!--a target="_blank" href="https://donate.fbpurity.com"><img style="margin-top:3px" border="0" src="https://www.paypalobjects.com/en_US/GB/i/btn/btn_donateCC_LG.gif"></a--></td>'+
-'</tr></table></div>'+
-
-'<div style="clear:both"></div>'+
-'<div id="localeproblem" style="color:red;font-weight:bold;margin-left:25px;margin-right:25px;margin-bottom:10px;margin-top:3px"></div>'+
-'<table><tr><td valign="top">';
+var fbpoptshtml = window.pf_buildSettingsHTML({ version: fbpVersion, FBPFanPageURL: FBPFanPageURL });
 
 function toggleFilterOptions(e) {
   e.preventDefault();
@@ -1213,60 +1202,7 @@ fbpoptshtml += newoptscolumn ;
 var loadingfriendlistmsg="Loading friend list...";
 var deletedfriendsstate=''; // this variable doesnt seem necessary, can be removed...
 
-fbpoptshtml += '</td><td valign="top">'+
-'<table><tr><td valign="top"><b>More Options</b></td><td valign="top"><b>Hide</b></td><td rowspan="23" width="12"></td><td valign="top" rowspan="23" width="405"> ' +
-// new custom text filter/ css / app whitelist tabs
-'<span id="custextheader" title="Click to access the Text Filter" style="font-weight:bold;background:#ECEFF5;border:1 solid"><a href="#">Text Filter</a></span> | ' +
-'<span id="autohideheader" title="Click to access the Auto Hide Filter"><a href="#">Auto Hide</a></span> | ' +
-'<span id="appwhitelistheader"><a title="Click to access the Allow List" href="#">Allow List</a></span> <span>|</span> ' +
-'<span id="friendwhitelistheader" title="Click to access the Friend Allow List"><a href="#">Friend Allow List</a></span> | ' +
-'<span id="custcssheader"><a title="Click to access the Custom Style Sheet (CSS) Box" href="#">CSS</a></span><br/>' +
-'<span id="custextdesc" style="background:#ECEFF5;" title="If FBP finds any of the words or phrases you specify in a post in the Newsfeed, FBP will hide the post. Please note, \'Regular Expressions\' can also be used.">Enter the words or phrases, on separate lines, that you wish to filter from the NewsFeed. (<a title="Help with the Text Filter" target="_blank" href="https://www.fbpurity.com/extras.htm#customtextfilter"><b>Text Filter Help</b></a>) <br/></span><span style="display:none" id="autohidedesc" title="If FBP finds any of the words or phrases you specify in a post in the Newsfeed, FBP will \'double hide\' the post from your feed, even hiding it if you click show extras, unless you then click to specifically see the post. Please note, \'Regular Expressions\' can also be used.">Enter the words or phrases, on separate lines, which if they appear in a post, you wish to automatically hide that post from the NewsFeed</span><span style="display:none" id="custcssdesc">Enter the Custom CSS code you would like applied to facebook.  (<a title="Help with Custom CSS" target="_blank" href="https://www.fbpurity.com/facebook-css.htm"><b>CSS Help and examples</b></a>)</span><span style="display:none" id="friendwhitelistdesc">Add friends whose posts you dont want filtered out by FBP to the Allow List (<a title="Help with Friend Allow List" target="_blank" href="https://www.fbpurity.com/whitelist.htm#friends"><b>Friend Allow List Help</b></a>)</span><span style="display:none" id="appwhitelistdesc">Enter words or phrases, one per line, to ensure posts containing them appear in your Newsfeed without being filtered out by FBP. (<a title="Help with Allow List" target="_blank" href="https://www.fbpurity.com/whitelist.htm"><b>Allow List Help</b></a>)</span>' +
-'<textarea style="width:404px;height:275px" id="custextta">cust text filter</textarea><textarea style="display:none;" id="autohideta"></textarea><textarea style="display:none;" id="custcssta">Custom CSS</textarea><div id="friendwhitelistta" style="display:none"><div id="friendlistloadingdiv"><p/><b>' + loadingfriendlistmsg + '</b></div><p/><div id="friendselectdiv"></div><p/><div id="friendwhitelistdiv"></div></div><textarea style="display:none;" id="appwhitelistta">app whitelist</textarea>' +
 
-fbptips[Math.floor(Math.random() * fbptips.length)] +
-
-'<br/><div id="fbpnewsdiv"></div>'+
-'<div id="donatediv" style="margin-top:25px">' +
-'<p>If you like F.B. Purity and would like to show your appreciation for all the work I have put into it and also support future development, please <a href="https://donate.fbpurity.com/">make a donation</a>.<br/></p>' +
-'<table><tr><td><a target="_blank" href="https://donate.fbpurity.com">Donate to FBP</a></td><td>&nbsp;</td><td>Please tell all your friends about FBP too</td><td><a href="https://www.facebook.com/sharer.php?u=https://www.facebook.com/' + FBPFanPageURL + '#fbpshr" title="Share on Facebook" target="_blank">Share on Facebook</a></td></tr></table>'+
-'</div>'+
-'</td></tr>'+
-
-'<tr style="background-color:#ECEFF5 !important" title="Hiding the sponsored box also hides Sponsored Posts in the newsfeed, Facebook Offers"><td><label class="fbpoptslabel" for="sponsoredbox">Sponsored Box / Posts</label></td><td><input id="sponsoredbox" type="checkbox"></td></tr>'+
-'<tr title="Hide Suggested Posts (Join/Follow etc)"><td><label class="fbpoptslabel" for="suggestedposts">Suggested Posts</label></td><td><input id="suggestedposts" type="checkbox"></td></tr>'+
-'<tr style="background-color:#ECEFF5 !important" title="Un-Tick this if you dont want FBP to filter out application and game posts from the newsfeed"><td><label class="fbpoptslabel" for="filterappmessages">Game + App Posts</label></td><td><input id="filterappmessages" type="checkbox"></td></tr>'+
-'<tr title="Hide the Stories / Create Story box and also the &quot;Your Story&quot; section below the Status update box"><td><label class="fbpoptslabel" for="rcstories">Stories</label></td><td><input type="checkbox" id="rcstories"></td></tr>'+
-'<tr style="background-color:#ECEFF5 !important" title="Hides the People You May Know Boxes on the Newsfeed"><td><label class="fbpoptslabel" for="pymk">People You May Know</label></td><td><input id="pymk" type="checkbox"></td></tr>'+
-'<tr title="Hides the Tag Suggestions that popup while you are typing. N.B. When this option is set, you can re-enable tag suggestions temporarily by typing the \'@\' symbol"><td><label class="fbpoptslabel" for="tagsuggestions">Auto Tag Suggestions</label></td><td><input id="tagsuggestions" type="checkbox"></td></tr>'+
-'<tr style="background-color:#ECEFF5 !important" title="Hides the Comment Suggestions popup that appears when you are writing a comment."><td><label class="fbpoptslabel" for="suggestedcomments">Suggested Comments</label></td><td><input id="suggestedcomments" type="checkbox"></td></tr>'+
-'<tr title="Hides the &apos;is typing a comment&apos; box that appears when someone is writing a comment on a post"><td><label class="fbpoptslabel" for="typingcomment">&apos;Is Typing a Comment&apos;</label></td><td><input id="typingcomment" type="checkbox"></td></tr>'+
-'<tr id="hovercardsoption" style="display:none;background-color:#ECEFF5 !important" title="Hides the info popups that show when you hover over a User\'s or Page\'s name or profile picture"><td><label class="fbpoptslabel" for="hovercards">Profile Hovercards</label></td><td><input id="hovercards" type="checkbox"></td></tr>'+
-
-'<tr><td style="padding-top:10px"><b>Further Options</b></td><td title="Set (Meaning: Turn On)" style="padding-top:10px"><b>Set</b></td></tr>'+
-'<tr style="background-color:#ECEFF5 !important" title="With this option ticked FBP will alert you if any of your friends un-friend/block you or deactivate their account."><td><label class="fbpoptslabel" for="deletedfriendalerts">Deleted Friend Alerts</label></td><td><input id="deletedfriendalerts" type="checkbox" ' +  deletedfriendsstate + '></td></tr>'+
-'<tr title="With this option ticked FBP will alert you if any of your friends change their names."><td><label class="fbpoptslabel" for="namechangealerts">Name Change Alerts</label></td><td><input id="namechangealerts" type="checkbox"></td></tr>'+ //' +  deletedfriendsstate + '
-'<tr style="background-color:#ECEFF5 !important" title="Force the Newsfeed to stay on \'Most Recent\'. This option keeps your newsfeed permanently redirected to the Feeds/All page which is the new name for the Most Recent page."><td><label class="fbpoptslabel" for="sortmostrecent">News Sort : Feeds (Most Recent)</label></td><td><input id="sortmostrecent" type="checkbox"></td></tr>'+
-'<tr style="" title="Force the Newsfeed to stay on \'Friends Feed\'. The friends feed only shows posts from your friends in chronological order, none from Fan Pages, so it should load quicker if you just want to check what your friends are up to."><td><label class="fbpoptslabel" for="sortfriendfeed">News Sort : Friends Feed</label></td><td><input id="sortfriendfeed" type="checkbox"></td></tr>'+
-'<tr style="background-color:#ECEFF5 !important" title="Force the Newsfeed to stay on \'Favorites Feed\'. The Favorites feed only shows posts from your Favorite Pages/People in chronological order, so it should load quicker if you just want to check what your Favorite Pages/People are up to."><td><label class="fbpoptslabel" for="sortfavorites">News Sort : Favorites Feed</label></td><td><input id="sortfavorites" type="checkbox"></td></tr>'+
-
-'<tr title="Set the default comment sorting mode to &quot;All comments&quot;"><td><label class="fbpoptslabel" for="commentsortall">Comment Sort : All Comments</label></td><td><input id="commentsortall" type="checkbox"></td></tr>'+
-'<tr style="background-color:#ECEFF5 !important"  title="Set the default comment sorting mode to &quot;Newest&quot;"><td><label class="fbpoptslabel" for="commentsortnewest">Comment Sort : Newest</label></td><td><input id="commentsortnewest" type="checkbox"></td></tr>'+
-
-//'<tr  title="Expands the main news column\'s width and hides the reminders column (including birthdays)"><td><label class="fbpoptslabel" for="expandnewscolumn">Expand News Column</label></td><td><input id="expandnewscolumn" type="checkbox"></td></tr>'+
-// next 3 lines are hidden as those options are currently obsolete/not working
-'<tr style="display:none; background-color:#ECEFF5 !important" title="Makes external links go directly to the site rather than being redirected by Facebook"><td><label class="fbpoptslabel" for="fixarticleredirects">Fix External Links</label></td><td><input id="fixarticleredirects" type="checkbox"></td></tr>'+
-'<tr style="display:none;background-color:#ECEFF5 !important" title="Display the full URL of shared link posts in the newsfeed"><td><label class="fbpoptslabel" for="fullURL">Show Full URL on Shared Links</label></td><td><input id="fullURL" type="checkbox"></td></tr>'+
-'<tr style="display:none" title="Display the full date and time on posts in the newsfeed"><td><label class="fbpoptslabel" for="fulltimestamps">Show Full Date/Time on Posts</label></td><td><input id="fulltimestamps" type="checkbox"></td></tr>'+
-'<tr title="Highlight public posts in the Newsfeed"><td><label class="fbpoptslabel" for="highlightpublicposts">Highlight Public Posts</label></td><td><input id="highlightpublicposts" type="checkbox"></td></tr>'+
-'<tr style="display:none" title="Enable the FBP Video Player for all videos in the Newsfeed"><td><label class="fbpoptslabel" for="showfbpvidplayerlink">Enable FBP Video Player</label></td><td><input id="showfbpvidplayerlink" type="checkbox"></td></tr>'+
-'<tr><td colspan="2" style="text-align:center;padding-top:26px"><input id="fbpsavesettings" type="button" onclick="this.disabled=1;" value="Save and Close" class="inputsubmit uiButton uiButtonConfirm uiButtonMedium"> <input id="closefbpsettings" type="button" value="Cancel" class="inputsubmit uiButton uiButtonConfirm uiButtonMedium"></td></tr>'+
-'</table>' +
-
-//'<p/><p/>'+
-
-'<br/><form><textarea id="fbpsettingstext" style="display:none"></textarea></form></td></tr></table>'+
-'<div><div style="float:left;margin-bottom:10px;margin-left:10px;margin-top:-10px"><a id="exportsettingslink" title="Backup your FBP Settings" href="javascript:;">Export Settings</a> / <a id="importsettingslink" title="Import your previously backed up FBP settings" href="javascript:;">Import Settings</a> / <a title="Help with Exporting and Importing Settings" target="_blank" href="https://www.fbpurity.com/faq.htm#importexport"><b>?</b></a> <input type="file" id="fileElem" accept=".txt" style="display:none"/></div><div style="float:right;margin-bottom:10px;margin-right:10px;margin-top:-10px"><a title="Reset FBPs settings back to their original installation values" id="fbpresetlink" href="javascript:;">Reset Settings</a></div></div>';
 
 var fbpfirstrunhtml='<div id="fbpfirstrundiv" style="z-index:400;position:relative;left:200px;top:70px;width:600px;border:solid 3px;margin-left:150px;padding:8px;font-size:14px;font-family:verdana;background:white !important">'+
 '<table width="100%"><tr><td width="66%" style="text-align:right"><a target="_blank" href="https://www.fbpurity.com"><img style="margin-left:auto;margin-right:auto;max-width:200px" border="0" src="' + chrome.runtime.getURL('purefusion-logo.png') + '"></a></td><td width="33%" valign="top" style="text-align:right"><a class="fbpcloselink" href="#" title="Close" onclick=""><b>X</b></a></td></tr></table>'+
@@ -1277,7 +1213,7 @@ var fbpfirstrunhtml='<div id="fbpfirstrundiv" style="z-index:400;position:relati
 '<p>In order to keep up to date with news of any changes that may break the extension and for news of new versions that fix any problems or add new functionality, it is extremely important that you click the Follow button for the Purefusion Filtration page (below). By doing this you should receive news of updates directly in your newsfeed, and you will also be able to leave feedback about the extension there too.<p/>'+
 '<div><p><b>First Step:</b> Click Follow Page: <iframe src="https://www.facebook.com/plugins/likebox.php?href=http%3A%2F%2Fwww.facebook.com%2F' + FBPFanPageURL + '&amp;width=292&amp;colorscheme=light&amp;show_faces=true&amp;stream=false&amp;header=false&amp;height=62&amp;ref=FBP_WELCOME_POPUP" scrolling="no" frameborder="0" marginwidth="0" style="border:none; overflow:hidden; width:295px; height:67px;" allowTransparency="true"></iframe></p></div>'+
 '<p></p><p><b>Next Step:</b> <a id="clickforinstructions" onclick="" href="#">Click here for instructions on how to use Purefusion Filtration</a></p></div>' +
-'<div id="secondpara" style="display:none"><p>To change <b>Purefusion Filtration&apos;s</b> settings, click either the &apos;<b>PF</b>&apos; or &apos;<b>Purefusion</b>&apos; link at the top of your newsfeed and to learn more about how the extension works, please read the <a target="_blank" href="https://www.fbpurity.com/user-guide.htm">Purefusion Filtration User Guide</a><p/>'+
+'<div id="secondpara" style="display:none"><p>To change <b>Purefusion Filtration&apos;s</b> settings, click the circular logo at the top of your newsfeed and to learn more about how the extension works, please read the <a target="_blank" href="https://www.fbpurity.com/user-guide.htm">Purefusion Filtration User Guide</a><p/>'+
 '<p>If you have any problems with the extension, please check out the <a target="_blank" href="https://www.fbpurity.com/#troubleshooting">Purefusion Filtration Troubleshooting Guide / Help Page</a></p>'+
 '<p>If you have any questions, please first read the <a target="_blank" href="https://www.fbpurity.com/faq.htm">Purefusion Filtration FAQ</a> as your questions are most likely answered there.</p>'+
 '<p>If you like <b>Purefusion Filtration</b>, please show your support by <a target="_blank" href="https://www.fbpurity.com/donate.htm">Donating</a>, as developing, maintaining and supporting this project is an awful lot of work. Please also tell all your friends about us too.</p>'+
@@ -5552,6 +5488,8 @@ if(photosubjectfilterlist.length) {
 	else
 	  document.getElementById('fbpoptsdiv').style.display='block';
 
+    document.dispatchEvent(new CustomEvent('pf:settingsOpened'));
+
     if(document.getElementById('reactionsimagepack') && document.getElementById('reactionsimagepack').value!="")
 	  showcurrentreactionselection();
 
@@ -7894,7 +7832,7 @@ function fbpbuttinit() {
   var FBPBUTT=document.createElement('div');
   FBPBUTTCONTAINER.appendChild(FBPBUTT);
 
-  FBPBUTT.innerHTML='<a id="FBPBUTT" href="" class="jewelButton" style="vertical-align:top;color:#D8DFEA;font-size:14px;font-weight:bold;top:5px;max-height:25px;">FBP</a>';
+  FBPBUTT.innerHTML='<a id="FBPBUTT" href="" class="jewelButton" style="vertical-align:top;top:5px;max-height:25px;display:flex;align-items:center;justify-content:center;"><img src="' + chrome.runtime.getURL('purefusion-logo.png') + '" style="width:20px; height:20px;"></a>';
   FBPBUTT.innerHTML+='<div id="FBPNewsAlert" style="display:none;position:absolute;z-index:40;left:-10px;top:32px;font-size:12px;background-color:red;"><a href="https://facebook.com/' + FBPFanPageURL + '" id="FBPNewsCount" title="FBP News - 0 New Stories - [ Click To Read ]" style="color:white;margin-left:2px;white-space: nowrap;">News: 0</a>&nbsp;&nbsp;&nbsp;<a id="FBPDismissNewsAlert" href="javascript:;" title="Dismiss FBP News Notification" style="margin-right:2px">X</a></div>';
   FBPBUTT.setAttribute('class','lfloat fbJewel');
   FBPBUTT.setAttribute('title','F.B. Purity ' + fbpVersion + ' Options');

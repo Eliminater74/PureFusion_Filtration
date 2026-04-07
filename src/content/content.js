@@ -1,11 +1,16 @@
 'use strict';
 
 /**
- * F.B. Purity - Modernized Entry Point
+ * Purefusion Filtration - Modernized Entry Point
  */
 
 import { initStorage, getOptions, setOptions } from '../common/storage.js';
-import { buildSettingsHTML } from './ui/settings.js';
+import { buildSettingsHTML, attachModernUIListeners } from './ui/settings.js';
+import './ui/settings.css';
+
+// Expose modern UI builder to the legacy script environment
+window.pf_buildSettingsHTML = buildSettingsHTML;
+window.pf_attachModernUIListeners = attachModernUIListeners;
 
 import './legacy-script.js';
 
@@ -19,20 +24,17 @@ async function init() {
   console.log('[Purefusion Filtration] Options loaded:', options);
 
   // 2. Initial Setup (DOM observation etc)
-  // For now, we will still rely on the legacy logic for the heavy lifting 
-  // until we have moved enough of it to modules.
   
   // 3. Inject FBP UI elements if needed
   injectFBPBar();
 }
 
 function injectFBPBar() {
-  // Skeleton for the FBP info bar
-  const bar = document.createElement('div');
-  bar.id = 'fbp-modern-bar';
-  bar.style.cssText = 'position: fixed; top: 0; right: 0; z-index: 9999; background: #fff; border: 1px solid #ddd; padding: 5px;';
-  bar.innerHTML = '<b>FBP Modern</b>';
-  // document.documentElement.appendChild(bar);
+  // We'll keep the legacy injection logic but ensure it calls our new listeners
+  // when the options box is actually created and shown by the legacy script.
+  document.addEventListener('pf:settingsOpened', () => {
+    window.pf_attachModernUIListeners();
+  });
 }
 
 // Start initialization

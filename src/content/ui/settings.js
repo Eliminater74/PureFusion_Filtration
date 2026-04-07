@@ -2,24 +2,10 @@
 
 /**
  * Purefusion Filtration - Settings UI Component
- * Handles the construction of the settings dialog.
+ * Handles the construction of the modernized settings dialog.
  */
 
 import { FBP_OPTS_LIST } from '../../common/constants.js';
-
-export const FONTS = [
-  'ABeeZee','Abel','Abril Fatface','Aclonica','Acme','Actor','Adamina','Advent Pro','Aguafina Script','Akronim','Aladin','Aldrich','Alef','Alegreya','Alegreya SC','Alex Brush','Alfa Slab One','Alice','Alike','Alike Angular','Allan','Allerta','Allerta Stencil','Allura','Almendra','Almendra Display','Almendra SC','Amarante','Amaranth','Amatic SC','Amethysta','Anaheim','Andada','Andika','Angkor','Annie Use Your Telescope','Anonymous Pro','Antic','Antic Didone','Antic Slab','Anton','Arapey','Arbutus','Arbutus Slab','Architects Daughter','Archivo Black','Archivo Narrow','Arial Black','Arial Narrow','Arimo','Arizonia','Armata','Artifika','Arvo','Asap','Asset','Astloch','Asul','Atomic Age','Aubrey','Audiowide','Autour One','Average','Average Sans','Averia Gruesa Libre','Averia Libre','Averia Sans Libre','Averia Serif Libre','Bad Script','Balthazar','Bangers','Barrio','Basic','Battambang','Baumans','Bayon','Belgrano','Bell MT','Bell MT Alt','Belleza','BenchNine','Bentham','Berkshire Swash','Bevan','Bigelow Rules','Bigshot One','Bilbo','Bilbo Swash Caps','Bitter','Black Ops One','Bodoni','Bokor','Bonbon','Boogaloo','Bowlby One','Bowlby One SC','Brawler','Bree Serif','Bubblegum Sans','Bubbler One','Buenard','Butcherman','Butcherman Caps','Butterfly Kids','Cabin','Cabin Condensed','Cabin Sketch','Caesar Dressing','Cagliostro','Calibri','Calligraffitti','Cambo','Cambria','Candal','Cantarell','Cantata One','Cantora One','Capriola','Cardo','Carme','Carrois Gothic','Carrois Gothic SC','Carter One','Caudex','Cedarville Cursive','Ceviche One','Changa One','Chango','Chau Philomene One','Chela One','Chelsea Market','Chenla','Cherry Cream Soda','Cherry Swash','Chewy','Chicle','Chivo','Cinzel','Cinzel Decorative','Clara','Clicker Script','Coda','Codystar','Combo','Comfortaaaa','Coming Soon','Concert One','Condiment','Consolas','Content','Contrail One','Convergence','Cookie','Copse','Corben','Corsiva','Courgette','Courier New','Cousine','Coustard','Covered By Your Grace','Crafty Girls','Creepster','Creepster Caps','Crete Round','Crimson Text','Croissant One','Crushed','Cuprum','Cutive','Cutive Mono','Damion','Dancing Script','Dangrek','Dawning of a New Day','Days One','Delius','Delius Swash Caps','Delius Unicase','Della Respira','Denk One','Devonshire','Dhyana','Didact Gothic','Diplomata','Diplomata SC','Domine','Donegal One','Doppio One','Dorsa','Dosis','Dr Sugiyama','Droid Arabic Kufi','Droid Arabic Naskh','Droid Sans','Droid Sans Mono','Droid Sans TV','Droid Serif','Duru Sans','Dynalight','EB Garamond','Eagle Lake','Eater','Eater Caps','Economica','Electrolize','Elsie','Elsie Swash Caps','Emblema One','Emilys Candy','Engagement','Englebert','Enriqueta','Erica One','Esteban','Euphoria Script','Ewert','Exo','Expletus Sans','Fanwood Text','Fascinate','Fascinate Inline','Faster One','Fasthand','Fauna One','Federant','Federo','Felipa','Fenix','Finger Paint','Fjalla One','Fjord One','Flamenco','Flavors','Fondamento','Fontdiner Swanky','Forum','Francois One','Freckle Face','Fredericka the Great','Fredoka One','Freehand','Fresca','Frijole','Fruktur','Fugaz One','GFS Didot','GFS Neohellenic','Gabriela','Gafata','Galdeano','Galindo','Garamond','Gentium Basic','Gentium Book Basic','Geo','Geostar','Geostar Fill','Germania One','Gilda Display','Give You Glory','Glass Antiqua','Glegoo','Gloria Hallelujah','Goblin One','Gochi Hand','Gorditas','Goudy Bookletter 1911','Graduate','Grand Hotel','Gravitas One','Great Vibes','Griffy','Gruppo','Gudea','Habibi','Hammersmith One','Hanalei','Hanalei Fill','Handlee','Hanuman','Happy Monkey','Headland One','Helvetica Neue','Henny Penny','Herr Von Muellerhoff','Holtwood One SC','Homemade Apple','Homenaje','IM Fell DW Pica','IM Fell DW Pica SC','IM Fell Double Pica','IM Fell Double Pica SC','IM Fell English','IM Fell English SC','IM Fell French Canon','IM Fell French Canon SC','IM Fell Great Primer','IM Fell Great Primer SC','Iceberg','Iceland','Imprima','Inconsolata','Inder','Indie Flower','Inika','Irish Grover','Irish Growler','Istok Web','Italiana','Italianno','Jacques Francois','Jacques Francois Shadow','Jim Nightshade','Jockey One','Jolly Lodger','Josefin Sans','Josefin Sans Std Light','Josefin Slab','Joti One','Judson','Julee','Julius Sans One','Junge','Jura','Just Another Hand','Just Me Again Down Here','Kameron','Karla','Kaushan Script','Kavoon','Keania One','Kelly Slab','Kenia','Khmer','Kite One','Knewave','Kotta One','Koulen','Kranky','Kreon','Kristi','Krona One','La Belle Aurore','Lancelot','Lateef','Lato','League Script','Leckerli One','Ledger','Lekton','Lemon','Libre Baskerville','Life Savers','Lilita One','Lily Script One','Limelight','Linden Hill','Lobster','Lobster Two','Londrina Outline','Londrina Shadow','Londrina Sketch','Londrina Solid','Lora','Love Ya Like A Sister','Loved by the King','Lovers Quarrel','Luckiest Guy','Lusitana','Lustria','Macondo','Macondo Swash Caps','Magra','Maiden Orange','Mako','Marcellus','Marcellus SC','Marck Script','Margarine','Marko One','Marmelad','Marvel','Mate','Mate SC','Maven Pro','McLaren','Meddon','MedievalSharp','Medula One','Megrim','Meie Script','Merienda','Merienda One','Merriweather','Merriweather Sans','Metal','Metal Mania','Metamorphous','Metrophobic','Michroma','Milonga','Miltonian','Miltonian Tattoo','Miniver','Miss Fajardose','Miss Saint Delafield','Modern Antiqua','Molengo','Monda','Monofett','Monoton','Monsieur La Doulaise','Montaga','Montez','Montserrat','Montserrat Alternates','Montserrat Subrayada','Moul','Moulpali','Mountains of Christmas','Mouse Memoirs','Mr Bedford','Mr Bedfort','Mr Dafoe','Mr De Haviland','Mrs Saint Delafield','Mrs Sheppards','Muli','Mystery Quest','Neucha','Neuton','New Rocker','News Cycle','Niconne','Nixie One','Nobile','Nokora','Norican','Nosifer','Nosifer Caps','Nothing You Could Do','Noticia Text','Noto Sans','Noto Sans UI','Noto Serif','Nova Cut','Nova Flat','Nova Mono','Nova Oval','Nova Round','Nova Script','Nova Slim','Nova Square','Numans','Nunito','OFL Sorts Mill Goudy TT','Odor Mean Chey','Offside','Old Standard TT','Oldenburg','Oleo Script','Oleo Script Swash Caps','Open Sans','Oranienbaum','Orbitron','Oregano','Orienta','Original Surfer','Oswald','Over the Rainbow','Overlock','Overlock SC','Ovo','Oxygen','Oxygen Mono','PT Mono','PT Sans','PT Sans Caption','PT Sans Narrow','PT Serif','PT Serif Caption','Pacifico','Paprika','Parisienne','Passero One','Passion One','Pathway Gothic One','Patrick Hand','Patrick Hand SC','Patua One','Paytone One','Peralta','Permanent Marker','Petit Formal Script','Petrona','Philosopher','Piedra','Pinyon Script','Pirata One','Plaster','Play','Playball','Playfair Display','Playfair Display SC','Podkova','Poiret One','Poller One','Poly','Pompiere','Pontano Sans','Port Lligat Sans','Port Lligat Slab','Prata','Preahvihear','Press Start 2P','Princess Sofia','Prociono','Prosto One','Proxima Nova','Proxima Nova Tabular Figures','Puritan','Purple Purse','Quando','Quantico','Quattrocento','Quattrocento Sans','Questrial','Quicksand','Quintessential','Qwigley','Racing Sans One','Radley','Raleway','Raleway Dots','Rambla','Rammetto One','Ranchers','Rancho','Rationale','Redressed','Reenie Beanie','Revalia','Ribeye','Ribeye Marrow','Righteous','Risque','Roboto','Roboto Condensed','Roboto Slab','Rochester','Rock Salt','Rokkitt','Romanesco','Ropa Sans','Rosario','Rosarivo','Rouge Script','Ruda','Rufina','Ruge Boogie','Ruluko','Rum Raisin','Ruslan Display','Russo One','Ruthie','Rye','Sacramento','Sail','Salsa','Sanchez','Sancreek','Sansita One','Sarina','Satisfy','Scada','Scheherazade','Schoolbell','Seaweed Script','Sevillana','Seymour One','Shadows Into Light','Shadows Into Light Two','Shanti','Share','Share Tech','Share Tech Mono','Shojumaru','Short Stack','Siamreap','Siemreap','Sigmar One','Signika','Signika Negative','Simonetta','Sintony','Sirin Stencil','Six Caps','Skranji','Slackey','Smokum','Smythe','Snippet','Snowburst One','Sofadi One','Sofia','Sonsie One','Sorts Mill Goudy','Source Code Pro','Source Sans Pro','Special Elite','Spicy Rice','Spinnaker','Spirax','Squada One','Stalemate','Stalin One','Stalinist One','Stardos Stencil','Stint Ultra Condensed','Stint Ultra Expanded','Stoke','Strait','Sue Ellen Francisco','Sunshiney','Supermercado One','Suwannaphum','Swanky and Moo Moo','Syncopate','Tahoma','Tangerine','Taprom','Tauri','Telex','Tenor Sans','Terminal Dosis','Terminal Dosis Light','Text Me One','Thabit','The Girl Next Door','Tienne','Tinos','Titan One','Titillium Web','Trade Winds','Trocchi','Trochut','Trykker','Tulpen One','Ubuntu','Ubuntu Condensed','Ubuntu Mono','Ultra','Uncial Antiqua','Underdog','Unica One','UnifrakturMaguntia','Unkempt','Unlock','Unna','VT323','Vampiro One','Varela','Varela Round','Vast Shadow','Vibur','Vidaloka','Viga','Voces','Volkhov','Vollkorn','Voltaire','Waiting for the Sunrise','Wallpoet','Walter Turncoat','Warnes','Wellfleet','Wendy One','Wire One','Yanone Kaffeesatz','Yellowtail','Yeseva One','Yesteryear','Zeyada'
-];
-
-export const CUSTOM_REACTIONS = {
-  "Adventure Time": "https://i.imgur.com/Gdvm4bc.png",
-  "AnpanMan": "https://i.imgur.com/jQzyny0.png",
-  "Animated - Facebook": "https://i.imgur.com/34siCew.gif,https://i.imgur.com/OR6zHrB.gif,https://i.imgur.com/tmE6axL.gif,https://i.imgur.com/CeBrx43.gif,https://i.imgur.com/4I6Kr7w.gif,https://i.imgur.com/BAwvnaq.gif",
-  "Animated - Videogames": "https://i.imgur.com/9OZgHbx.gif,https://i.imgur.com/onwugKW.gif,https://i.imgur.com/W2YhMCV.gif,https://i.imgur.com/zU4eawb.gif,https://i.imgur.com/ufgwvuJ.gif,https://i.imgur.com/egBHOda.gif",
-  "Animated - Pokemon": "https://i.imgur.com/X0zsdgv.gif,https://i.imgur.com/Y0BO1FT.gif,https://i.imgur.com/nHpcNHR.gif,https://i.imgur.com/9jW8zHQ.gif,https://i.imgur.com/2sYvx7o.gif,https://i.imgur.com/cHYIzaN.gif",
-  "Arnold Schwarzenegger": "https://i.imgur.com/N0gMtXJ.png"
-  // ... more reactions can be added
-};
 
 export const FBP_TIPS = [
   'Want some help with using the Text Filter? Visit the <a target="_blank" href="https://www.fbpurity.com/extras.htm?src=fbptips#customtextfilter">Text Filter Help Section</a>',
@@ -34,41 +20,132 @@ export const FBP_TIPS = [
 export function buildSettingsHTML(config) {
   const {
     version,
-    FBPFanPageURL,
-    loadingFriendListMsg = "Loading friend list...",
-    deletedFriendsState = ""
+    FBPFanPageURL
   } = config;
 
   const randomTip = FBP_TIPS[Math.floor(Math.random() * FBP_TIPS.length)];
 
   return `
-    <div id="fbpoptsinner" style="background-color: white; padding: 10px;">
-      <table width="100%">
-        <tr>
-          <td valign="top">
-            <h2 style="margin-bottom: 10px;">Purefusion Filtration - Options (${version})</h2>
-            <div id="fbp_tip"><b>Pro Tip</b>: ${randomTip}</div>
-            
-            <table id="fbp_options_table">
-              <!-- Options will be dynamically populated here or moved to templates -->
-              <tr>
-                <td><b>General Settings</b></td>
-                <td><b>Set</b></td>
-              </tr>
-              <!-- Example option -->
-              <tr style="background-color:#ECEFF5 !important">
-                <td><label for="sortmostrecent" class="fbpoptslabel">News Sort: Feeds (Most Recent)</label></td>
-                <td><input id="sortmostrecent" type="checkbox"></td>
-              </tr>
-            </table>
+    <div id="fbpoptsinner">
+      <!-- Sidebar -->
+      <div class="pf-sidebar">
+        <div style="padding: 0 20px 20px 20px;">
+          <img src="${chrome.runtime.getURL('purefusion-logo.png')}" style="width: 40px; height: 40px; margin-bottom: 10px;">
+          <div style="font-weight: 800; font-size: 14px; opacity: 0.8;">CATEGORIES</div>
+        </div>
+        <div id="pf-cat-list" style="flex: 1; overflow-y: auto;">
+            <!-- Categories will be injected here -->
+            <div class="pf-cat-item active" data-cat="general">Feed Filters</div>
+            <div class="pf-cat-item" data-cat="posts">Post Types</div>
+            <div class="pf-cat-item" data-cat="sidebar">Sidebar / Columns</div>
+            <div class="pf-cat-item" data-cat="chat">Chat / Messenger</div>
+            <div class="pf-cat-item" data-cat="design">Design & Colors</div>
+        </div>
+        <div style="padding: 20px; font-size: 11px; opacity: 0.5;">
+          Version ${version}
+        </div>
+      </div>
 
-            <div style="margin-top: 20px; text-align: center;">
-              <input id="fbpsavesettings" type="button" value="Save and Close" class="uiButtonConfirm">
-              <input id="closefbpsettings" type="button" value="Cancel" class="uiButton">
+      <!-- Main Content Area -->
+      <div style="flex: 1; display: flex; flex-direction: column;">
+        
+        <!-- Header -->
+        <div class="pf-header">
+          <h2>Purefusion Filtration</h2>
+          <div style="display: flex; gap: 15px; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 12px; font-weight: 600;">Dark Mode</span>
+              <label class="pf-switch">
+                <input type="checkbox" id="pf-theme-toggle">
+                <span class="pf-slider"></span>
+              </label>
             </div>
-          </td>
-        </tr>
-      </table>
+            <a href="#" id="closefbpsettings" style="font-weight: bold; font-size: 18px; color: inherit; text-decoration: none;">&times;</a>
+          </div>
+        </div>
+
+        <!-- Search -->
+        <div class="pf-search-container">
+          <input type="text" id="pf-search" class="pf-search-input" placeholder="Search settings (e.g. 'sponsored', 'reels')...">
+        </div>
+
+        <!-- Scrollable Options Area -->
+        <div class="pf-main" id="pf-options-container">
+            <div id="fbp_tip" style="margin-bottom: 20px; padding: 15px; background: rgba(0, 120, 255, 0.1); border-radius: 8px; font-size: 13px;">
+              <b>Tip:</b> ${randomTip}
+            </div>
+            
+            <!-- This table is required for legacy script compatibility -->
+            <table id="fbp_options_table" style="width: 100%;">
+              <!-- Legacy script will inject rows here. We will style them via CSS to look modern. -->
+            </table>
+        </div>
+
+        <!-- Footer -->
+        <div class="pf-footer">
+          <button id="fbpresetlink" class="pf-button pf-btn-secondary">Reset to Default</button>
+          <div style="flex: 1;"></div>
+          <button id="closefbpsettings_cancel" class="pf-button pf-btn-secondary">Cancel</button>
+          <button id="fbpsavesettings" class="pf-button pf-btn-confirm">Save and Close</button>
+        </div>
+      </div>
     </div>
   `;
+}
+
+/**
+ * Attaches modern UI logic (theme toggle, search, etc)
+ */
+export function attachModernUIListeners() {
+  const settingsDiv = document.getElementById('fbpoptsdiv');
+  const searchInput = document.getElementById('pf-search');
+  const themeToggle = document.getElementById('pf-theme-toggle');
+
+  // 1. Dark Mode Toggle
+  if (themeToggle) {
+    // Check initial state
+    chrome.storage.local.get('pf_dark_mode', (res) => {
+        if (res.pf_dark_mode) {
+            settingsDiv.classList.add('pf-dark');
+            themeToggle.checked = true;
+        }
+    });
+
+    themeToggle.addEventListener('change', (e) => {
+      if (e.target.checked) {
+        settingsDiv.classList.add('pf-dark');
+        chrome.storage.local.set({ pf_dark_mode: true });
+      } else {
+        settingsDiv.classList.remove('pf-dark');
+        chrome.storage.local.set({ pf_dark_mode: false });
+      }
+    });
+  }
+
+  // 2. Search Functionality
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      const rows = document.querySelectorAll('#fbp_options_table tr');
+      
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        if (text.includes(term)) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    });
+  }
+
+  // 3. Category Switching (Mock for now, will connect to legacy labels later)
+  const catItems = document.querySelectorAll('.pf-cat-item');
+  catItems.forEach(item => {
+    item.addEventListener('click', () => {
+        catItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        // Logic to scroll to section or filter categories
+    });
+  });
 }
