@@ -16,38 +16,46 @@
         
         if (document.getElementById('FBPBUTT') || document.getElementById('FBPBUTTDIV')) return;
 
+        // Professional Aesthetic for FBP Button
         const FBP_LOGO_URL = chrome.runtime.getURL('purefusion-logo.png');
         const FBPBUTTCONTAINER = document.createElement('div');
         FBPBUTTCONTAINER.id = "FBP_BUTTON_WRAPPER";
-        FBPBUTTCONTAINER.style.cssText = "z-index: 10000 !important; display: flex !important; align-items: center !important; height: 100% !important; margin: 0 4px !important;";
+        FBPBUTTCONTAINER.style.cssText = "display: flex !important; align-items: center !important; height: 100% !important; margin: 0 4px !important;";
         
         FBPBUTTCONTAINER.innerHTML = `
-            <a id="FBPBUTT" href="#" title="F.B. Purity Options" style="display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: 44px !important; border-radius: 50% !important; background: #ffff00 !important; border: 3px solid #ff0000 !important; transition: all 0.2s !important; box-shadow: 0 0 10px rgba(0,0,0,0.5) !important;">
-                <img src="${FBP_LOGO_URL}" style="width: 24px !important; height: 24px !important; pointer-events: none !important;">
+            <a id="FBPBUTT" href="#" title="F.B. Purity Options" style="display: flex !important; align-items: center !important; justify-content: center !important; width: 40px !important; height: 40px !important; border-radius: 50% !important; background: var(--secondary-button-background) !important; transition: background 0.2s !important; overflow: hidden !important;">
+                <img src="${FBP_LOGO_URL}" style="width: 20px !important; height: 20px !important; pointer-events: none !important;">
             </a>
         `;
 
-            // Forced Fixed Positioning for Debugging
-            FBPBUTTCONTAINER.style.cssText = "position: fixed !important; top: 100px !important; left: 20px !important; z-index: 2147483647 !important; display: flex !important; align-items: center !important; background: #ffff00 !important; border: 3px solid #ff0000 !important; border-radius: 8px !important; padding: 10px !important; box-shadow: 0 0 15px rgba(0,0,0,0.8) !important; cursor: pointer !important;";
+        // Inject into the Right-Hand "Jewels" Section
+        const waitforheader = window.setInterval(() => {
+            if (PF.debug) console.log('PF: Searching for Right-Hand Header icons...');
             
-            if (PF.debug) {
-                console.log('PF: Injecting FIXED button container...', FBPBUTTCONTAINER);
+            // Look for the "Account" or "Messenger" icons container
+            const rightNav = document.querySelector('div[role="banner"] div[role="navigation"]') || 
+                           document.querySelector('div[role="banner"] span[style*="justify-content: flex-end"]');
+            
+            if (rightNav) {
+                window.clearInterval(waitforheader);
+                if (PF.debug) console.log('PF: Right-Hand Header found. Injecting button.');
+                
+                if (document.getElementById('FBPBUTT')) return;
+                
+                // Insert before the Account/Messenger area
+                rightNav.insertBefore(FBPBUTTCONTAINER, rightNav.firstChild);
+                
+                // Click listener
+                const finalBtn = document.getElementById('FBPBUTT');
+                if (finalBtn) {
+                    finalBtn.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        if (PF.debug) console.log('PF: FBP Button Clicked');
+                        window.PF.fbptoggleopts(e);
+                    }, false);
+                }
             }
-            
-            document.body.appendChild(FBPBUTTCONTAINER);
-            
-            // Positioning logic for new/old design (Bypassed for now to ensure visibility)
-            if (PF.debug) console.log('PF: Button injected to body (Fixed Position).');
-
-            // Click listener
-            const finalBtn = document.getElementById('FBPBUTT');
-            if (finalBtn) {
-                finalBtn.addEventListener("click", (e) => {
-                    e.preventDefault();
-                    if (PF.debug) console.log('PF: FBP Button Clicked');
-                    window.PF.fbptoggleopts(e);
-            }
-        };
+        }, 1000);
     };
 
     /**
