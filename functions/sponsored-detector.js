@@ -6,7 +6,8 @@
 (function(window) {
     'use strict';
 
-    if (!window.PF) window.PF = {};
+    window.PF = window.PF || {};
+    var PF = window.PF;
 
     /**
      * Checks if a post node is a sponsored advertisement.

@@ -5,8 +5,8 @@
 
 (function(window) {
     'use strict';
-
-    if (!window.PF) window.PF = {};
+    window.PF = window.PF || {};
+    var PF = window.PF;
 
     /**
      * Initializes the Purity logo button in the Facebook top navigation bar.
@@ -39,12 +39,17 @@
 
         // Insert into the DOM
         const waitforsearchbox = window.setInterval(() => {
+            if (PF.debug) console.log('PF: Searching for Facebook header/searchbox...');
             const searchBox = document.querySelector('div[role="search"]') || 
                             document.getElementById('searchBarClickRef') || 
                             document.querySelector('div[role="banner"] input[type="search"]');
             
-            if (!searchBox) return;
+            if (!searchBox) {
+                if (PF.debug) console.log('PF: Header not found yet...');
+                return;
+            }
             window.clearInterval(waitforsearchbox);
+            if (PF.debug) console.log('PF: Header found. Injecting button.');
 
             if (document.getElementById('FBPBUTT')) return;
 

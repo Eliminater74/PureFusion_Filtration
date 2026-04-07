@@ -2,6 +2,7 @@
  * Purefusion Filtration Utilities
  */
 window.PF = window.PF || {};
+var PF = window.PF;
 
 PF.get_cookie = function(cookie_name) {
   var results = document.cookie.match('(^|;) ?' + cookie_name + '=([^;]*)(;|$)');

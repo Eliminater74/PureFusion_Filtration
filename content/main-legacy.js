@@ -9,6 +9,7 @@
 
     if (window.PF_INITIALIZED) return;
     window.PF_INITIALIZED = true;
+    var PF = window.PF;
 
     async function initPF() {
         console.log('>>> [PF] initPF() started... <<<');

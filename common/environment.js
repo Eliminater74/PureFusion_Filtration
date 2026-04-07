@@ -2,8 +2,11 @@
  * Purefusion Filtration Environment Detection
  */
 window.PF = window.PF || {};
+var PF = window.PF;
 
 (function() {
+  'use strict';
+  var PF = window.PF;
   console.log('>>> [PF] environment.js loading... <<<');
   // UI related state
   PF.debug = 1; // FORCED DEBUG MODE FOR TROUBLESHOOTING

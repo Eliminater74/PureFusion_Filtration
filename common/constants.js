@@ -1,9 +1,9 @@
-/**
- * Purefusion Filtration Constants
- */
-window.PF = window.PF || {};
+(function(window) {
+    'use strict';
+    window.PF = window.PF || {};
+    var PF = window.PF;
 
-PF.fbpVersion = "v38.4.0";
+    PF.fbpVersion = "v38.4.0";
 PF.FBPFanPageURL = 'fluffbustingpurity';
 PF.FBPFanPageURL2 = 'bookfacepurity';
 PF.FBPFanPageID = "408502197558";
@@ -102,3 +102,5 @@ PF.AD_LANG_MAP = {
 PF.defaultappwhitelist = "6628568379,48119224995,2915120374,74769995908,2238752371,21370137768,350685531728,2330519541,183319479511,189818072392,105130332854716,79763977758,139682082719810,135892916448833,165907476854626,124024574287414,283116811738331,318117675023626,800871226593160,87741124305,219885578217768,180444840287";
 
 PF.fbpoptslist = 'becamefriends,becamefan,joinedgroup,attendevent,attendedevent,createdevent,commentlikeslink,commentwall,updatedprofile,changedprofilepic,changedrelationship,recommendations,suggestionsbox,connectbox,sponsoredbox,pokebox,newstoriesbutt,typingcomment,offlinefriends,groupconvos,requestsbox,eventsbox,questionsbox,checkedin,uploadedphoto,threedphoto,sharedphoto,uploadedvideo,taggedinvideo,livevideo,productshown,commentedonthis,likedthis,taggedthis,postedlink,trendingstory,fontfix,fontcolourfix,linkcolourfix,fontbgcolourfix,fbpfont,fbpfontfix,fbpwebfontfix,topnavcolourfix,topnavfontcolourfix,backgroundimagefix,flogoimagefix,topnavimagefix,homelink,homelinkcounter,leftcolumncounters,newsfeed,filterappmessages,recentactivity,smileys,reactions,sortmostrecent,fixarticleredirects,upcomingevents,sharedevent,likedlink,sharedpage,commentedlink,likepagebutton,hideallphotos,taggedphoto,likedphoto,commentedphoto,sharedvideo,likedvideo,commentedvideo,youtubevideo,sharedstatus,likedstatus,commentedstatus,taggedstatus,hideallvideos,hidealllinks,wholeleftcolumn,colouredbg,lcadvertmgr,lcconnect,lcallpages,lcpagesfeed,lclikepages,lcallapps,lcappcenter,lcevents,lcgamesfeed,lcpokes,lcprofile,lcmusic,lcplaceseditor,lcallgroups,lccreategroup,lccreateframe,lccreatepage,lcfindfriends,lcfindnewgroups,lcdeveloper,lcfundraisers,lcfriends,lconthisday,lcbrowse,lcwelcome,lcweather,lcoculus,lccreatorstudio,lclinks,lcoffers,lcmanagegroups,lcsaved,lcshops,lcmarketplace,rcmarketplace,lcsuggested,lcsuggestedits,lccreateevent,lcphotos,lcsalegroups,lcpayments,lcdiscovergroups,lcyourposts,lcmovies,lcmessages,lcmessengerkids,lcrecommendations,lccreate,lcshortcuts,lcinsights,lcjobs,lctownhall,lcorderfood,lcsafetycheck,lcexplorefeed,lcwatch,lcrecentadactivity,lcmoves,lcgreetings,lcgamingvideos,lcvotinginfo,lccommunityhelp,lcnews,lcemohealth,lcbusinessdiscovery,lclivevideos,lccampus,lcblood,lcfavorites,lcadcenter,lcclimatescience,lcreels,lcdigitalcollectibles,lcraybans,suggestedcomments,notificationpopup,wholerightcolumn,rcrecommendedpages,rcrelatedgroups,rcpokes,rcbirthdays,rcfriendrequests,rcgamerequests,rctodaysgames,rcyourpages,rclive,rcstories,rcwatchlist,rcrelatedvids,rcsavedlinks,deletedfriendalerts,namechangealerts,condensedchat,fulltimestamps,highlightpublicposts,fullURL,tlgamesapps,tlinvitefriendslikepage,tllikesbox,pymk,nonags,fbpnewsnotifier,stretchbkgimg,transnewsfeed,showsetasbackgbutt,colouredbackgsquares,hidesearchbox,topnavwatch,topnavnews,topnavevents,topnavgroups,topnavgaming,topnavmarketplace,hideaccountswitcher,hidepagestopnav,tagsuggestions,hidesearchpopup,hidesearchtrending,hidefriendreqtopnav,hidemesstopnav,hidenotiftopnav,hidecreatetopnav,watchinglistening,topnavbarlogout,startcallbutt,sharedmemory,yourmemories,hovercards,reactionsimagepack,reactionsimagepackfix,reactionsboost,freezetopnav,cookiespolicy,catphoto,dogphoto,babyphoto,childphoto,memephoto,selfiephoto,couplephoto,foodphoto,drinkphoto,smokingphoto,carphoto,customphotoblocklist,customphotoblocklistfix,imagetagsonhover,seemoreexplore,seemoreshortcuts,squareprofilepics,commentbubbles,textanimations,hideanimatedgifs,showfbpvidplayerlink,lcliftblackvoices,relateddiscussions,donatedfundraiser,reelsvideo,sortfriendfeed,sortfavorites,lcmetaai,rcmetaai,suggestedposts,lcaichats,commentsortnewest,commentsortall';
+
+})(window);

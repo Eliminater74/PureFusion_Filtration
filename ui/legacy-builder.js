@@ -1,18 +1,18 @@
-/**
- * Purefusion Filtration Legacy UI Builder
- */
-window.PF = window.PF || {};
+(function(window) {
+  'use strict';
+  window.PF = window.PF || {};
+  var PF = window.PF;
 
-PF.optionsbox = function(mode) {
-  var tinput;
-  this.rownum = 1;
-  var openallboxes = '<a class="toggleopencloselink" title="Open/Close All" href="" ><span class="fbpclosedlist"></span></a>';
+  PF.optionsbox = function(mode) {
+    var tinput;
+    this.rownum = 1;
+    var openallboxes = '<a class="toggleopencloselink" title="Open/Close All" href="" ><span class="fbpclosedlist"></span></a>';
   
-  if (typeof mode != 'undefined' && mode == 'extras') {
-    this.table = '<table><tr><td>' + openallboxes + '&nbsp;<b>Newsfeed Filters</b>&nbsp;&nbsp;<a title="Help with Extra Posts List" target="_blank" href="https://www.fbpurity.com/extras.htm"><b>?</b></a> </td><td><b>Hide</b></td></tr>';
-  } else {
-    this.table = "";
-  }
+    if (typeof mode != 'undefined' && mode == 'extras') {
+      this.table = '<table><tr><td>' + openallboxes + '&nbsp;<b>Newsfeed Filters</b>&nbsp;&nbsp;<a title="Help with Extra Posts List" target="_blank" href="https://www.fbpurity.com/extras.htm"><b>?</b></a> </td><td><b>Hide</b></td></tr>';
+    } else {
+      this.table = "";
+    }
 
   this.addTableHeader = function(title, hint, varname) {
     this.table += '<tbody><tr title=""><td><p style="margin-top:3px;margin-bottom:3px;font-weight:bold"><a id="' + varname + '-menulink' + '"' + ' title="' + hint + '" style="margin-top:2px" href="" onclick=""><span id="' + 'fb' + varname + '" class="fbpclosedlist">' + title + '</span></a></p></td><td></td></tr></tbody><tbody id="' + varname + '" style="display:none">';
@@ -305,3 +305,5 @@ PF.buildDesignSettingsHTML = function() {
 PF.fbpfirstrunhtml = '<div id="fbpfirstrundiv" style="z-index:400;position:relative;left:200px;top:70px;width:600px;border:solid 3px;margin-left:150px;padding:8px;font-size:14px;font-family:verdana;background:white !important">' +
 '<table width="100%"><tr><td style="text-align:right"><img border="0" src="' + chrome.runtime.getURL('purefusion-logo.png') + '" style="max-width:200px"></td><td valign="top" style="text-align:right"><a class="fbpcloselink" href="#" title="Close"><b>X</b></a></td></tr></table>' +
 '<br/><div id="firstpara"><p>Hello! Welcome to <b>Purefusion Filtration</b>.</p></div></div>';
+
+})(window);

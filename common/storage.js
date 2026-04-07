@@ -2,6 +2,7 @@
  * Purefusion Filtration Storage & Preferences
  */
 window.PF = window.PF || {};
+var PF = window.PF;
 
 PF.fbpoptsobj = {};
 
@@ -49,64 +50,59 @@ PF.isValidChromeRuntime = function() {
   return chrome.runtime && !!chrome.runtime.getManifest();
 };
 
-PF.fbploadvalue = function(name, funct) {
-  var val;
-  if (PF.debug) {
-    console.trace();
-  }
+PF.fbploadvalue = function(name) {
+  return new Promise((resolve) => {
+    var val;
+    if (PF.debug) {
+      console.log('PF.fbploadvalue called for:', name);
+    }
 
-  try {
-    if (PF.isgmapi == 1) {
-      val = GM_getValue(name);
-    } else if (PF.isgmapi == 2) {
-      GM.getValue(name, "").then(function(value) {
-        if (PF.debug) console.log("new method val=", value);
-        funct(value);
-      });
-      val = -999;
-    } else if (PF.ischrome) {
-      if (typeof PF.ChromeStorage != 'undefined') {
-        PF.ChromeStorage.get(name, function(storageResult) {
-          if (typeof storageResult != 'undefined') {
-            if (!storageResult[name]) {
-              funct("");
-            } else {
-              funct(storageResult[name]);
-            }
-          }
+    try {
+      if (PF.isgmapi == 1) {
+        val = GM_getValue(name);
+        resolve(val);
+      } else if (PF.isgmapi == 2) {
+        GM.getValue(name, "").then(function(value) {
+          resolve(value);
         });
-      } else {
-        if (PF.isValidChromeRuntime()) {
-          chrome.runtime.sendMessage({ method: "getLocalStorage", key: name }, function(response) {
-            if (funct) {
-              if ((typeof response == 'undefined') || (typeof response.data == 'undefined')) {
-                funct('');
-              } else {
-                funct(response.data);
-              }
+        val = -999;
+      } else if (PF.ischrome) {
+        if (typeof PF.ChromeStorage != 'undefined') {
+          PF.ChromeStorage.get(name, function(storageResult) {
+            if (typeof storageResult != 'undefined') {
+              resolve(storageResult[name] || "");
+            } else {
+              resolve("");
             }
           });
         } else {
-          console.log("Can't connect to FBP extension.");
-          if (confirm("FBP extension connection failed. Reload page?") && (!PF.pageisreloading)) {
-            PF.pageisreloading = 1;
-            window.location.reload(true);
+          if (PF.isValidChromeRuntime()) {
+            chrome.runtime.sendMessage({ method: "getLocalStorage", key: name }, function(response) {
+              if ((typeof response == 'undefined') || (typeof response.data == 'undefined')) {
+                resolve('');
+              } else {
+                resolve(response.data);
+              }
+            });
+          } else {
+            console.log("Can't connect to FBP extension.");
+            resolve("");
           }
         }
+        val = -999;
+      } else if (PF.issafari) {
+        safari.self.tab.dispatchMessage("getLocalStorage", name);
+        val = -999;
       }
-      val = -999;
-    } else if (PF.issafari) {
-      safari.self.tab.dispatchMessage("getLocalStorage", name);
-      val = -999;
+    } catch (e) {
+      if (PF.islocstor) {
+        val = window.localStorage[name];
+      } else {
+        val = PF.get_cookie(name);
+      }
+      resolve(val);
     }
-  } catch (e) {
-    if (PF.islocstor) {
-      val = window.localStorage[name];
-    } else {
-      val = PF.get_cookie(name);
-    }
-  }
-  return val;
+  });
 };
 
 PF.initundef = function() {
@@ -121,9 +117,9 @@ PF.initundef = function() {
   if (typeof obj.fbpnewsnotifier == 'undefined') obj.fbpnewsnotifier = 1;
 };
 
-PF.fbpgetprefs = function(opts) {
+PF.fbpgetprefs = async function() {
   if (PF.debug) {
-    console.log("fbpgetprefs call:", opts);
+    console.log("fbpgetprefs started...");
   }
 
   if (document.getElementById('app-body')) {
@@ -131,43 +127,25 @@ PF.fbpgetprefs = function(opts) {
     return;
   }
 
-  if (typeof opts != 'undefined') {
-    if (opts && opts.length) {
+  const optsdump = await PF.fbploadvalue('fbpoptsjson-' + PF.currentuserid);
+  
+  if (optsdump && optsdump.length) {
+    try {
+      PF.fbpoptsobj = JSON.parse(optsdump);
+    } catch (e) {
       try {
-        PF.fbpoptsobj = JSON.parse(opts);
-      } catch (e) {
-        console.error('Error parsing JSON in fbpgetprefs:', e);
-        return;
+        PF.fbpoptsobj = JSON.parse(decodeURIComponent(optsdump));
+      } catch (e2) {
+        console.error('Error parsing JSON in fbpgetprefs:', e2);
+        PF.fbpoptsobjinit();
       }
-      PF.initundef();
-      if (typeof PF.initstage2 == 'function') PF.initstage2();
-      if (typeof PF.finalstage == 'function') PF.finalstage();
-    } else {
-      PF.fbpoptsobjinit();
-      PF.initundef();
-      if (typeof PF.initstage2 == 'function') PF.initstage2();
-      if (typeof PF.finalstage == 'function') PF.finalstage();
     }
   } else {
-    var optsdump = PF.fbploadvalue('fbpoptsjson-' + PF.currentuserid, PF.fbpgetprefs);
-    if (optsdump != -999) {
-      if (optsdump && optsdump.length) {
-        try {
-          PF.fbpoptsobj = JSON.parse(optsdump);
-        } catch (e) {
-          PF.fbpoptsobj = JSON.parse(decodeURIComponent(optsdump));
-        }
-        PF.initundef();
-        if (typeof PF.initstage2 == 'function') PF.initstage2();
-        if (typeof PF.finalstage == 'function') PF.finalstage();
-      } else {
-        PF.fbpoptsobjinit();
-        PF.initundef();
-        if (typeof PF.initstage2 == 'function') PF.initstage2();
-        if (typeof PF.finalstage == 'function') PF.finalstage();
-      }
-    }
+    PF.fbpoptsobjinit();
   }
+  
+  PF.initundef();
+  if (PF.debug) console.log('fbpoptsobj populated:', PF.fbpoptsobj);
 };
 
 PF.fbpoptsobjinit = function() {

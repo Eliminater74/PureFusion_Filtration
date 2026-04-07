@@ -2,6 +2,7 @@
  * Purefusion Filtration Legacy UI Events
  */
 window.PF = window.PF || {};
+var PF = window.PF;
 
 PF.toggleFilterOptions = function(e) {
   if (e) e.preventDefault();

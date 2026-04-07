@@ -6,7 +6,8 @@
 (function(window) {
     'use strict';
 
-    if (!window.PF) window.PF = {};
+    window.PF = window.PF || {};
+    var PF = window.PF;
 
     /**
      * The main filtering function called by the MutationObserver and initial load.
