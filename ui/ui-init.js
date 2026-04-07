@@ -16,26 +16,16 @@
         
         if (document.getElementById('FBPBUTT') || document.getElementById('FBPBUTTDIV')) return;
 
+        const FBP_LOGO_URL = chrome.runtime.getURL('purefusion-logo.png');
         const FBPBUTTCONTAINER = document.createElement('div');
-        FBPBUTTCONTAINER.id = "FBPBUTTDIV";
+        FBPBUTTCONTAINER.id = "FBP_BUTTON_WRAPPER";
+        FBPBUTTCONTAINER.style.cssText = "z-index: 10000 !important; display: flex !important; align-items: center !important; height: 100% !important; margin: 0 4px !important;";
         
-        const FBPBUTT = document.createElement('div');
-        FBPBUTTCONTAINER.appendChild(FBPBUTT);
-
-        // Build the button HTML
-        const logoUrl = chrome.runtime.getURL('purefusion-logo.png');
-        FBPBUTT.innerHTML = `
-            <a id="FBPBUTT" href="" class="jewelButton" style="vertical-align:top;top:5px;max-height:25px;display:flex;align-items:center;justify-content:center;">
-                <img src="${logoUrl}" style="width:20px; height:20px;">
+        FBPBUTTCONTAINER.innerHTML = `
+            <a id="FBPBUTT" href="#" title="F.B. Purity Options" style="display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: 44px !important; border-radius: 50% !important; background: #ffff00 !important; border: 3px solid #ff0000 !important; transition: all 0.2s !important; box-shadow: 0 0 10px rgba(0,0,0,0.5) !important;">
+                <img src="${FBP_LOGO_URL}" style="width: 24px !important; height: 24px !important; pointer-events: none !important;">
             </a>
-            <div id="FBPNewsAlert" style="display:none;position:absolute;z-index:40;left:-10px;top:32px;font-size:12px;background-color:red;">
-                <a href="https://facebook.com/${window.PF.CONSTANTS.FBP_FAN_PAGE_URL}" id="FBPNewsCount" style="color:white;margin-left:2px;white-space: nowrap;">News: 0</a>
-                <a id="FBPDismissNewsAlert" href="javascript:;" style="margin-right:2px">X</a>
-            </div>
         `;
-        
-        FBPBUTT.setAttribute('class', 'lfloat fbJewel');
-        FBPBUTT.setAttribute('title', `F.B. Purity ${window.PF.CONSTANTS.VERSION} Options`);
 
         // Insert into the DOM
         const waitforsearchbox = window.setInterval(() => {
@@ -58,17 +48,15 @@
             if (profileHeader) {
                 const target = profileHeader.parentNode.parentNode.parentNode;
                 target.insertBefore(FBPBUTTCONTAINER, target.nextSibling);
-                
-                // Styles for modern design
-                const btn = document.getElementById('FBPBUTT');
-                btn.style.color = "var(--primary-text)";
-                btn.style.position = "relative";
-                btn.style.top = "10px";
-                btn.style.fontSize = "16px";
-                btn.style.textDecoration = "none";
-                btn.innerHTML = "&nbsp;FBP&nbsp;<br/>&nbsp;&nbsp;&nbsp;";
-                
-                FBPBUTT.style.cssText = "position: relative; left: 8px; background-color: var(--secondary-button-background); font-size: 16px; font-weight: 600; border-radius: 50%";
+            } else {
+                // Fallback: Inject next to the search box container
+                if (PF.debug) console.log('PF: Profile header SVG not found. using searchBox fallback.');
+                const searchContainer = searchBox.closest('div[role="search"]').parentNode;
+                if (searchContainer) {
+                    searchContainer.appendChild(FBPBUTTCONTAINER);
+                } else {
+                    searchBox.parentNode.insertBefore(FBPBUTTCONTAINER, searchBox.nextSibling);
+                }
             }
 
             // Click listener
@@ -76,11 +64,11 @@
             if (finalBtn) {
                 finalBtn.addEventListener("click", (e) => {
                     e.preventDefault();
+                    if (PF.debug) console.log('PF: FBP Button Clicked');
                     window.PF.fbptoggleopts(e);
                 }, false);
             }
-            
-        }, 2000);
+        }, 1000);
     };
 
     /**
