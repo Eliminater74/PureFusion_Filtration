@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * F.B. Purity - Settings UI Component
+ * Purefusion Filtration - Settings UI Component
  * Handles the construction of the settings dialog.
  */
 
@@ -23,9 +23,9 @@ export const CUSTOM_REACTIONS = {
 
 export const FBP_TIPS = [
   'Want some help with using the Text Filter? Visit the <a target="_blank" href="https://www.fbpurity.com/extras.htm?src=fbptips#customtextfilter">Text Filter Help Section</a>',
-  'Want to further customise Facebook? <a target="_blank" href="https://fbpurity.com/css.htm?src=fbptips">Check out FBP\'s Custom CSS</a>',
-  'If you have any questions or problems with FBP <a target="_blank" href="https://fbpurity.com/faq.htm?src=fbptips">Check out FBP\'s FAQ / Help Page</a>',
-  'Donations help keep the FB Purity project alive, <a href="https://donate.fbpurity.com">Please show your support and Donate</a>.'
+  'Want to further customise Facebook? <a target="_blank" href="https://fbpurity.com/css.htm?src=fbptips">Check out Custom CSS options</a>',
+  'If you have any questions or problems with Purefusion Filtration <a target="_blank" href="https://fbpurity.com/faq.htm?src=fbptips">Check out the FAQ / Help Page</a>',
+  'Donations help keep the Purefusion Filtration project alive, <a href="https://donate.fbpurity.com">Please show your support and Donate</a>.'
 ];
 
 /**
@@ -46,8 +46,8 @@ export function buildSettingsHTML(config) {
       <table width="100%">
         <tr>
           <td valign="top">
-            <h2 style="margin-bottom: 10px;">F.B. Purity - Options (${version})</h2>
-            <div id="fbp_tip"><b>FBP Tip</b>: ${randomTip}</div>
+            <h2 style="margin-bottom: 10px;">Purefusion Filtration - Options (${version})</h2>
+            <div id="fbp_tip"><b>Pro Tip</b>: ${randomTip}</div>
             
             <table id="fbp_options_table">
               <!-- Options will be dynamically populated here or moved to templates -->

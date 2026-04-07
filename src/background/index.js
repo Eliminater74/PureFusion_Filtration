@@ -68,5 +68,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
 // Initialization
 chrome.runtime.onInstalled.addListener(() => {
-  console.log('[FBP] Background Service Worker installed.');
+  /**
+   * Purefusion Filtration - Service Worker
+   */
+  console.log('[Purefusion Filtration] Service worker starting...');
 });

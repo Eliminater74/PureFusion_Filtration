@@ -10,12 +10,13 @@ import { buildSettingsHTML } from './ui/settings.js';
 import './legacy-script.js';
 
 async function init() {
-  console.log('[FBP] Initializing modern content script...');
+  console.log('[Purefusion Filtration] Initializing modern entry point...');
   
   // 1. Initialize Storage
   await initStorage();
+  console.log('[Purefusion Filtration] Storage initialized. Running legacy logic...');
   const options = await getOptions();
-  console.log('[FBP] Options loaded:', options);
+  console.log('[Purefusion Filtration] Options loaded:', options);
 
   // 2. Initial Setup (DOM observation etc)
   // For now, we will still rely on the legacy logic for the heavy lifting 

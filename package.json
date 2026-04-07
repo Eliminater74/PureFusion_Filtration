@@ -1,7 +1,8 @@
 {
-  "name": "fluff-busting-purity",
-  "version": "38.4.1",
-  "description": "F.B Purity cleans up & customises Facebook, letting you filter out the junk you dont want to see",
+  "name": "purefusion-filtration",
+  "displayName": "Purefusion Filtration",
+  "version": "38.4.0",
+  "description": "Premium feed cleaning and customization for Facebook, powered by Purefusion Tools.",
   "type": "module",
   "scripts": {
     "dev": "vite",
