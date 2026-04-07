@@ -16,6 +16,11 @@
 
         // 1. Initialize Storage & Preferences
         await window.PF.fbpgetprefs();
+        
+        // 1b. Build Settings UI HTML
+        if (window.PF.buildLegacyOptions) {
+            window.PF.fbpoptshtml = window.PF.buildLegacyOptions();
+        }
 
         // 2. Setup Mutation Observer for core filtering
         const observer = new MutationObserver((mutations) => {

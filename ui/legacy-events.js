@@ -3,6 +3,55 @@
  */
 window.PF = window.PF || {};
 var PF = window.PF;
+PF.optsdiv = PF.optsdiv || document.createElement('div');
+PF.optsdiv.id = 'fbpoptsdiv';
+PF.fbpOptsInsertPointQuery = PF.fbpOptsInsertPointQuery || 'div[role="main"]';
+
+PF.fbptoggleopts = function(e) {
+    if (e) e.preventDefault();
+    if (PF.debug) console.log('PF.fbptoggleopts started...');
+
+    try {
+        window.localStorage.scrollTop = (document.documentElement.scrollTop || document.body.scrollTop);
+    } catch (err) {
+        console.log('Error: localstorage is disabled.');
+    }
+
+    if (!document.getElementById('fbpoptsdiv')) {
+        if (PF.debug) console.log('PF: Building and injecting options div...');
+        PF.optsdiv.innerHTML = PF.fbpoptshtml || "";
+        
+        const target = document.getElementById('content') || document.querySelector(PF.fbpOptsInsertPointQuery);
+        if (target) {
+            target.appendChild(PF.optsdiv);
+            
+            // Re-bind listeners for the newly injected elements
+            document.getElementById('fbpsavesettings')?.addEventListener('click', PF.fbpsavesettings, false);
+            document.getElementById("closeoptslink")?.addEventListener('click', PF.closeFBPoptions, false);
+            document.getElementById('closefbpsettings')?.addEventListener('click', PF.closeFBPoptions, false);
+            
+            document.querySelector('a.toggleopencloselink')?.addEventListener('click', PF.toggleFilterOptions, false);
+            
+            if (PF.leftColHeaderNamesArr) {
+                PF.leftColHeaderNamesArr.forEach(varname => {
+                    document.getElementById(varname + '-menulink')?.addEventListener('click', PF.toggleLeftColumnOptionsMenu, false);
+                });
+            }
+        }
+    }
+
+    PF.fbppopulateprefs();
+    
+    const div = document.getElementById('fbpoptsdiv');
+    if (div) {
+        if (div.style.display === 'block') {
+            div.style.display = 'none';
+        } else {
+            div.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+    }
+};
 
 PF.toggleFilterOptions = function(e) {
   if (e) e.preventDefault();
