@@ -1,12 +1,24 @@
-node_modules/
+# Build artifacts
 dist/
-.DS_Store
-*.log
+node_modules/
+
+# Chrome Extension metadata
+_metadata/
+*.crx
+
+# IDE and OS files
 .vscode/
 .idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Environment files
 .env
 .env.local
 .env.development.local

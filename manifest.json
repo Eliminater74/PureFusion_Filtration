@@ -12,13 +12,13 @@
       "default_title": "Purefusion Filtration"
    },
    "background": {
-      "service_worker": "src/background/index.js"
+      "service_worker": "src/background/background.js"
    },
    "content_scripts": [ {
       "all_frames": true,
       "exclude_globs": [ "https://*.facebook.com/ajax/*", "https://www.facebook.com/ai.php*", "https://www.facebook.com/xti.php*", "https://developers.facebook.com/*", "https://www.facebook.com/business/*", "https://www.facebook.com/ads/manager*", "https://www.facebook.com/adsmanager*", "https://business.facebook.com/adsmanager*", "https://secure.facebook.com/ads/manager*", "https://secure.facebook.com/adsmanager*", "https://adsmanager.facebook.com/*" ],
       "include_globs": [ "https://*.facebook.com/*" ],
-      "js": [ "src/content/index.js" ],
+      "js": [ "src/content/content.js" ],
       "matches": [ "https://*.facebook.com/*" ],
       "run_at": "document_start"
    } ],
