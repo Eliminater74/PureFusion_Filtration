@@ -1,4 +1,4 @@
-﻿// ==UserScript==
+// ==UserScript==
 // @name           Facebook Purity
 // @namespace      http://steeev.freehostia.com
 // @author         FBPURITY.COM
@@ -1269,23 +1269,21 @@ fbptips[Math.floor(Math.random() * fbptips.length)] +
 '<div><div style="float:left;margin-bottom:10px;margin-left:10px;margin-top:-10px"><a id="exportsettingslink" title="Backup your FBP Settings" href="javascript:;">Export Settings</a> / <a id="importsettingslink" title="Import your previously backed up FBP settings" href="javascript:;">Import Settings</a> / <a title="Help with Exporting and Importing Settings" target="_blank" href="https://www.fbpurity.com/faq.htm#importexport"><b>?</b></a> <input type="file" id="fileElem" accept=".txt" style="display:none"/></div><div style="float:right;margin-bottom:10px;margin-right:10px;margin-top:-10px"><a title="Reset FBPs settings back to their original installation values" id="fbpresetlink" href="javascript:;">Reset Settings</a></div></div>';
 
 var fbpfirstrunhtml='<div id="fbpfirstrundiv" style="z-index:400;position:relative;left:200px;top:70px;width:600px;border:solid 3px;margin-left:150px;padding:8px;font-size:14px;font-family:verdana;background:white !important">'+
-'<table width="100%"><tr><td width="66%" style="text-align:right"><a target="_blank" href="https://www.fbpurity.com"><img style="margin-left:auto;margin-right:auto" border="0" src="https://s-media-cache-ak0.pinimg.com/236x/dd/d1/cf/ddd1cfe41f4c70b1594a965492e47f32.jpg"></a></td><td width="33%" valign="top" style="text-align:right"><a class="fbpcloselink" href="#" title="Close" onclick=""><b>X</b></a></td></tr></table>'+
+'<table width="100%"><tr><td width="66%" style="text-align:right"><a target="_blank" href="https://www.fbpurity.com"><img style="margin-left:auto;margin-right:auto;max-width:200px" border="0" src="' + chrome.runtime.getURL('purefusion-logo.png') + '"></a></td><td width="33%" valign="top" style="text-align:right"><a class="fbpcloselink" href="#" title="Close" onclick=""><b>X</b></a></td></tr></table>'+
 '<br/>'+
-'<div id="firstpara"><p>Hello there! It looks like this is your first time running <b>F.B. Purity</b> <a title="If you are repeatedly seeing this message, then it means FBP cannot save its settings, or its settings are getting wiped out, please click here for the Troubleshooting Guide" href="https://www.fbpurity.com/faq.htm#troubleshooting"><b>*</b></a>'+
-'<br/><span style="font-size:9px">If you are seeing this screen repeatedly, you need to follow the <a href="https://www.fbpurity.com/faq.htm#troubleshooting">FB Purity Troubleshooting Guide</a>.</span></p>' +
-'<p>The functionality of this extension is closely linked to the current design of the Facebook website. When Facebook change the design or functionality of the site, this can sometimes stop F.B. Purity from working correctly.</p>' +
-'<p>In order to keep up to date with news of any changes that may break F.B. Purity and for news of new versions of F.B Purity that fix any problems or add new functionality, it is extremely important that you click the Follow button for the F.B. Purity Fan page on Facebook (below). By doing this you should receive news of updates directly in your newsfeed, and you will also be able to leave feedback about the extension there too.<p/>'+
+'<div id="firstpara"><p>Hello there! It looks like this is your first time running <b>Purefusion Filtration</b> <a title="If you are repeatedly seeing this message, then it means the extension cannot save its settings, or its settings are getting wiped out, please click here for the Troubleshooting Guide" href="https://www.fbpurity.com/faq.htm#troubleshooting"><b>*</b></a>'+
+'<br/><span style="font-size:9px">If you are seeing this screen repeatedly, you need to follow the <a href="https://www.fbpurity.com/faq.htm#troubleshooting">Purefusion Filtration Troubleshooting Guide</a>.</span></p>' +
+'<p>The functionality of this extension is closely linked to the current design of the Facebook website. When Facebook changes the design or functionality of the site, this can sometimes stop <b>Purefusion Filtration</b> from working correctly.</p>' +
+'<p>In order to keep up to date with news of any changes that may break the extension and for news of new versions that fix any problems or add new functionality, it is extremely important that you click the Follow button for the Purefusion Filtration page (below). By doing this you should receive news of updates directly in your newsfeed, and you will also be able to leave feedback about the extension there too.<p/>'+
 '<div><p><b>First Step:</b> Click Follow Page: <iframe src="https://www.facebook.com/plugins/likebox.php?href=http%3A%2F%2Fwww.facebook.com%2F' + FBPFanPageURL + '&amp;width=292&amp;colorscheme=light&amp;show_faces=true&amp;stream=false&amp;header=false&amp;height=62&amp;ref=FBP_WELCOME_POPUP" scrolling="no" frameborder="0" marginwidth="0" style="border:none; overflow:hidden; width:295px; height:67px;" allowTransparency="true"></iframe></p></div>'+
-'<p></p><p><b>Next Step:</b> <a id="clickforinstructions" onclick="" href="#">Click here for instructions on how to use F.B. Purity</a></p></div>'+
-
-'<div id="secondpara" style="display:none"><p>To change F.B. Purity&apos;s settings, click either the &apos;<b>FBP</b>&apos; or &apos;<b>F.B. Purity</b>&apos; link at the top of your newsfeed and to learn more about how F.B. Purity works, please read the <a target="_blank" href="https://www.fbpurity.com/user-guide.htm">F.B. Purity User Guide</a><p/>'+
-'<p>If you have any problems with F.B. Purity, please check out the <a target="_blank" href="https://www.fbpurity.com/#troubleshooting">F.B. Purity Troubleshooting Guide / Help Page</a></p>'+
-'<p>If you have any questions about F.B. Purity, please first read the <a target="_blank" href="https://www.fbpurity.com/faq.htm">F.B. Purity FAQ (Frequently Asked Questions)</a> as your questions are most likely answered there.</p>'+
-
-'<p>If you like F.B. Purity, please show your support by <a target="_blank" href="https://www.fbpurity.com/donate.htm">Donating</a>, as developing, maintaining and supporting this project is an awful lot of work, and I dont get paid for this. Please also tell all your friends about F.B. Purity too.</p>'+
+'<p></p><p><b>Next Step:</b> <a id="clickforinstructions" onclick="" href="#">Click here for instructions on how to use Purefusion Filtration</a></p></div>' +
+'<div id="secondpara" style="display:none"><p>To change <b>Purefusion Filtration&apos;s</b> settings, click either the &apos;<b>PF</b>&apos; or &apos;<b>Purefusion</b>&apos; link at the top of your newsfeed and to learn more about how the extension works, please read the <a target="_blank" href="https://www.fbpurity.com/user-guide.htm">Purefusion Filtration User Guide</a><p/>'+
+'<p>If you have any problems with the extension, please check out the <a target="_blank" href="https://www.fbpurity.com/#troubleshooting">Purefusion Filtration Troubleshooting Guide / Help Page</a></p>'+
+'<p>If you have any questions, please first read the <a target="_blank" href="https://www.fbpurity.com/faq.htm">Purefusion Filtration FAQ</a> as your questions are most likely answered there.</p>'+
+'<p>If you like <b>Purefusion Filtration</b>, please show your support by <a target="_blank" href="https://www.fbpurity.com/donate.htm">Donating</a>, as developing, maintaining and supporting this project is an awful lot of work. Please also tell all your friends about us too.</p>'+
 '<p>Thanks!</p>'+
-'<p>Steve -  The Developer of <a target="_blank" href="https://www.fbpurity.com">F.B. (Fluff Busting) Purity</a></p>'+
-'<table width="100%"><tr><td style="text-align:center"><a class="fbpcloselink" onclick="" href="#">Close</a></td></tr></table></div>'+
+'<p>The <b>Purefusion Team</b> - Developers of <a target="_blank" href="https://www.fbpurity.com">Purefusion Filtration</a></p>'+
+'<table width="100%"><tr><td style="text-align:center"><a class="fbpcloselink" onclick="" href="#">Close</a></td></tr></table></div>' +
 '</div>';
 
 function hideotherdivs(e) {
