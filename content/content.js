@@ -5,8 +5,8 @@
  */
 
 import { initStorage, getOptions, setOptions } from '../common/storage.js';
-import { buildSettingsHTML, attachModernUIListeners } from './ui/settings.js';
-import './ui/settings.css';
+import { buildSettingsHTML, attachModernUIListeners } from '../settings/settings.js';
+import '../settings/settings.css';
 
 // Expose modern UI builder to the legacy script environment
 window.pf_buildSettingsHTML = buildSettingsHTML;

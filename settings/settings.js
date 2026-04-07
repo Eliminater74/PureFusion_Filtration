@@ -5,7 +5,7 @@
  * Handles the construction of the modernized settings dialog.
  */
 
-import { FBP_OPTS_LIST } from '../../common/constants.js';
+import { FBP_OPTS_LIST } from '../common/constants.js';
 
 export const FBP_TIPS = [
   'Want some help with using the Text Filter? Visit the <a target="_blank" href="https://www.fbpurity.com/extras.htm?src=fbptips#customtextfilter">Text Filter Help Section</a>',
