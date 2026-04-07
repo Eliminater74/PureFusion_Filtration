@@ -4,15 +4,9 @@
  * Purefusion Filtration - Modernized Entry Point
  */
 
-import { initStorage, getOptions, setOptions } from '../common/storage.js';
-import { buildSettingsHTML, attachModernUIListeners } from '../settings/settings.js';
-import '../settings/settings.css';
-
 // Expose modern UI builder to the legacy script environment
 window.pf_buildSettingsHTML = buildSettingsHTML;
 window.pf_attachModernUIListeners = attachModernUIListeners;
-
-import './legacy-script.js';
 
 async function init() {
   console.log('[Purefusion Filtration] Initializing modern entry point...');

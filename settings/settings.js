@@ -5,9 +5,7 @@
  * Handles the construction of the modernized settings dialog.
  */
 
-import { FBP_OPTS_LIST } from '../common/constants.js';
-
-export const FBP_TIPS = [
+const FBP_TIPS = [
   'Want some help with using the Text Filter? Visit the <a target="_blank" href="https://www.fbpurity.com/extras.htm?src=fbptips#customtextfilter">Text Filter Help Section</a>',
   'Want to further customise Facebook? <a target="_blank" href="https://fbpurity.com/css.htm?src=fbptips">Check out Custom CSS options</a>',
   'If you have any questions or problems with Purefusion Filtration <a target="_blank" href="https://fbpurity.com/faq.htm?src=fbptips">Check out the FAQ / Help Page</a>',
@@ -17,7 +15,7 @@ export const FBP_TIPS = [
 /**
  * Builds the settings box HTML
  */
-export function buildSettingsHTML(config) {
+function buildSettingsHTML(config) {
   const {
     version,
     FBPFanPageURL
@@ -96,7 +94,7 @@ export function buildSettingsHTML(config) {
 /**
  * Attaches modern UI logic (theme toggle, search, etc)
  */
-export function attachModernUIListeners() {
+function attachModernUIListeners() {
   const settingsDiv = document.getElementById('fbpoptsdiv');
   const searchInput = document.getElementById('pf-search');
   const themeToggle = document.getElementById('pf-theme-toggle');

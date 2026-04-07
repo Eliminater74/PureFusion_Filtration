@@ -18,7 +18,14 @@
       "all_frames": true,
       "exclude_globs": [ "https://*.facebook.com/ajax/*", "https://www.facebook.com/ai.php*", "https://www.facebook.com/xti.php*", "https://developers.facebook.com/*", "https://www.facebook.com/business/*", "https://www.facebook.com/ads/manager*", "https://www.facebook.com/adsmanager*", "https://business.facebook.com/adsmanager*", "https://secure.facebook.com/ads/manager*", "https://secure.facebook.com/adsmanager*", "https://adsmanager.facebook.com/*" ],
       "include_globs": [ "https://*.facebook.com/*" ],
-      "js": [ "content/content.js" ],
+      "css": [ "settings/settings.css" ],
+      "js": [ 
+         "common/constants.js",
+         "common/storage.js",
+         "settings/settings.js",
+         "content/legacy-script.js",
+         "content/content.js" 
+      ],
       "matches": [ "https://*.facebook.com/*" ],
       "run_at": "document_start"
    } ],
