@@ -16,46 +16,62 @@
         
         if (document.getElementById('FBPBUTT') || document.getElementById('FBPBUTTDIV')) return;
 
-        // Professional Aesthetic for FBP Button
         const FBP_LOGO_URL = chrome.runtime.getURL('purefusion-logo.png');
         const FBPBUTTCONTAINER = document.createElement('div');
         FBPBUTTCONTAINER.id = "FBP_BUTTON_WRAPPER";
         FBPBUTTCONTAINER.style.cssText = "display: flex !important; align-items: center !important; height: 100% !important; margin: 0 4px !important;";
         
         FBPBUTTCONTAINER.innerHTML = `
-            <a id="FBPBUTT" href="#" title="F.B. Purity Options" style="display: flex !important; align-items: center !important; justify-content: center !important; width: 40px !important; height: 40px !important; border-radius: 50% !important; background: var(--secondary-button-background) !important; transition: background 0.2s !important; overflow: hidden !important;">
-                <img src="${FBP_LOGO_URL}" style="width: 20px !important; height: 20px !important; pointer-events: none !important;">
+            <a id="FBPBUTT" href="#" title="Purefusion Filtration Options" style="display: flex !important; align-items: center !important; justify-content: center !important; width: 40px !important; height: 40px !important; border-radius: 50% !important; background: var(--secondary-button-background) !important; transition: background 0.2s !important; overflow: hidden !important; border: 1px solid rgba(255,255,255,0.1) !important;">
+                <img src="${FBP_LOGO_URL}" style="width: 22px !important; height: 22px !important; pointer-events: none !important;">
             </a>
         `;
 
-        // Inject into the Right-Hand "Jewels" Section
+        let attempts = 0;
         const waitforheader = window.setInterval(() => {
-            if (PF.debug) console.log('PF: Searching for Right-Hand Header icons...');
+            attempts++;
+            if (PF.debug) console.log('PF: Searching for Header (Attempt ' + attempts + ')...');
             
-            // Look for the "Account" or "Messenger" icons container
+            // Comprehensive Selectors for Right-Hand Header
             const rightNav = document.querySelector('div[role="banner"] div[role="navigation"]') || 
-                           document.querySelector('div[role="banner"] span[style*="justify-content: flex-end"]');
+                           document.querySelector('div[role="banner"] span[style*="justify-content: flex-end"]') ||
+                           document.querySelector('div[aria-label="Facebook"][role="banner"] > div > div:nth-child(3)') ||
+                           document.querySelector('div[role="banner"] div[aria-label="Account"]') ||
+                           document.querySelector('div[role="banner"] [aria-label*="Notification"]') ||
+                           document.querySelector('div[role="banner"] [aria-label*="Messenger"]');
             
             if (rightNav) {
                 window.clearInterval(waitforheader);
-                if (PF.debug) console.log('PF: Right-Hand Header found. Injecting button.');
-                
-                if (document.getElementById('FBPBUTT')) return;
-                
-                // Insert before the Account/Messenger area
-                rightNav.insertBefore(FBPBUTTCONTAINER, rightNav.firstChild);
-                
-                // Click listener
-                const finalBtn = document.getElementById('FBPBUTT');
-                if (finalBtn) {
-                    finalBtn.addEventListener("click", (e) => {
-                        e.preventDefault();
-                        if (PF.debug) console.log('PF: FBP Button Clicked');
-                        window.PF.fbptoggleopts(e);
-                    }, false);
+                if (PF.debug) console.log('PF: Header found. Injecting button.');
+                if (!document.getElementById('FBPBUTT')) {
+                    // Inject at the beginning of the right-hand nav section
+                    rightNav.prepend(FBPBUTTCONTAINER);
+                    PF.attachButtListener();
                 }
+                return;
+            }
+
+            // Fallback: After 10 seconds, use a fixed position on the FAR RIGHT
+            if (attempts > 10) {
+                window.clearInterval(waitforheader);
+                if (PF.debug) console.warn('PF: Header not found. Using far-right fixed-position fallback.');
+                // Positioned on the right, near existing controls
+                FBPBUTTCONTAINER.style.cssText = "position: fixed !important; top: 10px !important; right: 85px !important; z-index: 9999 !important; background: #242526 !important; border-radius: 50% !important; box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important; padding: 2px !important; border: 1px solid rgba(255,255,255,0.1) !important;";
+                document.body.appendChild(FBPBUTTCONTAINER);
+                PF.attachButtListener();
             }
         }, 1000);
+    };
+
+    PF.attachButtListener = function() {
+        const btn = document.getElementById('FBPBUTT');
+        if (btn) {
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
+                if (PF.debug) console.log('PF: FBP Button Clicked');
+                if (window.PF.fbptoggleopts) window.PF.fbptoggleopts(e);
+            }, false);
+        }
     };
 
     /**

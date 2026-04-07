@@ -95,21 +95,100 @@
 
     /**
      * Internal helper to process all filters for a single post item.
-     * Reduced version for modularity, calling sub-functions.
      */
     window.PF.processFilters = function(currentItem) {
-        // [Logic for Sponsored Posts, Text Filter, Image Tags etc. will be modularized here]
-        // This is a placeholder for the 3000+ line loop which I'll be porting in chunks.
-        
-        // Example: Sponsored detection
-        if (window.PF.fbpoptsobj?.sponsoredbox) {
-            window.PF.checkSponsored(currentItem);
+        if (!currentItem) return;
+
+        // 1. Sponsored Posts
+        if (PF.fbpoptsobj?.sponsoredbox) {
+            if (PF.checkSponsored(currentItem)) return;
         }
-        
-        // Example: Text filtering
-        if (window.PF.textfilterRX) {
-            window.PF.checkTextFilters(currentItem);
+
+        // 2. Text and Header Filtering
+        if (PF.checkTextFilters(currentItem)) return;
+
+        // 3. Post Type Filtering (Shared Status, PYMK, Checkedin etc)
+        if (PF.checkPostTypeFilters(currentItem)) return;
+
+        // 4. Image Filtering
+        if (PF.fbpoptsobj?.hideallphotos || PF.photosubjectfilterlist?.length) {
+            PF.checkImageFilters(currentItem);
         }
+    };
+
+    /**
+     * Handles keyword-based text filtering and header text matching.
+     */
+    window.PF.checkTextFilters = function(currentItem) {
+        if (!currentItem) return false;
+        
+        let matched = false;
+        const text = currentItem.textContent || "";
+        
+        // 1. OCR text from images
+        let ocrText = "";
+        const ocrImg = currentItem.querySelector('img[alt*="text that says"]');
+        if (ocrImg) {
+            const match = ocrImg.getAttribute('alt').match(/text that says (\'|\")(.*)(\'|\")$/);
+            if (match) ocrText = match[2];
+        }
+
+        const combinedText = ocrText ? text + " " + ocrText : text;
+
+        // 2. Auto Hide Filter
+        if (PF.fbpoptsobj?.autohidefilter && PF.autohidefilterRX) {
+            const autoMatch = combinedText.match(PF.autohidefilterRX);
+            if (autoMatch) {
+                PF.applyFilter(currentItem, "Auto Hide Match", autoMatch[0]);
+                return true;
+            }
+        }
+
+        // 3. Custom Text Filter
+        if (PF.cleancustomtextfilter?.length && PF.textfilterRX) {
+            const textMatch = combinedText.match(PF.textfilterRX);
+            if (textMatch) {
+                PF.applyFilter(currentItem, "Text Filter Match", textMatch[0]);
+                return true;
+            }
+        }
+
+        return matched;
+    };
+
+    /**
+     * Helper to apply a filter state to a node.
+     */
+    window.PF.applyFilter = function(node, type, matchText) {
+        node.classList.remove('fbpnormal', 'fbpblocked');
+        node.classList.add('fbpblockedx');
+        node.style.cssText = 'display:none !important';
+        
+        if (typeof PF.filtermatchmsg === 'function') {
+            PF.filtermatchmsg(node, `   FBP : ${type} - ${matchText}`);
+        }
+        if (typeof PF.updateblockedcount === 'function') {
+            PF.updateblockedcount();
+        }
+    };
+
+    /**
+     * Placeholder for post type filters (PYMK, Reels, etc).
+     */
+    window.PF.checkPostTypeFilters = function(currentItem) {
+        if (PF.fbpoptsobj?.reelsvideo && currentItem.querySelector('a[aria-label="Open reel in Reels Viewer"]')) {
+            PF.applyFilter(currentItem, "Post Type Filter Match", "Reels");
+            return true;
+        }
+        return false;
+    };
+
+    /**
+     * Placeholder for image subject filters.
+     */
+    window.PF.checkImageFilters = function(currentItem) {
+        // [Logic to be extracted from legacy-script.js:6660-6714]
+        return false;
     };
 
 })(window);

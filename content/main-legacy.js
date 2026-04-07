@@ -44,12 +44,12 @@
         window.PF.cleartheshizzle(document);
 
         // 4. Initialize UI Components
-        window.PF.fbpbuttinit();
-        window.PF.addFBPSettingsLinkToMenu();
+        if (window.PF.fbpbuttinit) window.PF.fbpbuttinit();
+        if (window.PF.addFBPSettingsLinkToMenu) window.PF.addFBPSettingsLinkToMenu();
         
-        // 5. Start supplementary features
-        window.PF.monitorSoftNavigations();
-        window.PF.processVideosOnBodyLoad();
+        // 5. Start supplementary features (TODO: Implement these)
+        // window.PF.monitorSoftNavigations();
+        // window.PF.processVideosOnBodyLoad();
 
         if (window.PF.debug) console.log('PF: Legacy initialization complete.');
     }

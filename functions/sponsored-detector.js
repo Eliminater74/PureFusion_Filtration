@@ -87,15 +87,59 @@
     };
 
     /**
-     * Helper to find flex containers that might contain ad text chars.
+     * Recursive search for display:flex containers that might hide ad text.
      */
-    window.PF.findFlexAdContent = function(el) {
-        // [Simplified version of the Hargobind/Flexbox detection code]
-        if (!PF.adString) return false;
+    window.PF.findFlexContainer = function(el) {
+        if (!el || el.nodeType !== 1) return null;
+        let result = null;
         const style = window.getComputedStyle(el);
-        if (style.display === 'flex' && el.children.length >= PF.adString.length) {
-            // Check character order / composition
-            return true; // Placeholder for full logic
+        const adLen = PF.adString?.length || 0;
+        
+        if (style.display === 'flex' && el.children.length >= adLen && el.textContent.length >= adLen) {
+            return el;
+        }
+        
+        for (let i = 0; i < el.children.length; i++) {
+            result = PF.findFlexContainer(el.children[i]);
+            if (result) return result;
+        }
+        return null;
+    };
+
+    /**
+     * Hargobind-style character composition detection for ads.
+     */
+    window.PF.hargobindDetect = function(currentItem) {
+        if (!PF.adString) return false;
+        
+        const sponLinks = currentItem.querySelectorAll('a[role="link"]');
+        for (let f = 0; f < sponLinks.length; f++) {
+            const flexParent = PF.findFlexContainer(sponLinks[f]);
+            if (flexParent) {
+                // 1st method: check style order
+                let orderedLetters = [];
+                Array.prototype.map.call(flexParent.children, function(el) {
+                    const style = window.getComputedStyle(el);
+                    if (style.position === 'relative') {
+                        orderedLetters[style.order] = el.textContent;
+                    }
+                });
+                
+                if (orderedLetters.join('') === PF.adString) {
+                    return true;
+                }
+
+                // 2nd method: letter frequency
+                const sorted = (text) => text.split('').sort().join('');
+                const adSorted = sorted(PF.adString);
+                const sponMatchRegex = new RegExp(adSorted.split('').map(c => c + '{2,}').join(''));
+                const excludeRegex = new RegExp('[^' + PF.adString + ']', 'g');
+                const cleaned = sorted(flexParent.textContent).replace(excludeRegex, '');
+                
+                if (cleaned.match(sponMatchRegex)) {
+                    return true;
+                }
+            }
         }
         return false;
     };

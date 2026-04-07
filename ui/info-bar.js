@@ -108,20 +108,51 @@
         if (showBlocked) {
             showBlocked.addEventListener("click", (e) => {
                 e.preventDefault();
-                window.PF.fbpshowblocked();
+                if (window.PF.fbpshowblocked) window.PF.fbpshowblocked();
             }, false);
         }
         if (showBlockedX) {
             showBlockedX.addEventListener("click", (e) => {
                 e.preventDefault();
-                window.PF.fbpshowblockedx();
+                if (window.PF.fbpshowblockedx) window.PF.fbpshowblockedx();
             }, false);
         }
         if (optsLink) {
             optsLink.addEventListener("click", (e) => {
                 e.preventDefault();
-                window.PF.fbptoggleopts(e);
+                if (window.PF.fbptoggleopts) window.PF.fbptoggleopts(e);
             }, false);
+        }
+    };
+
+    /**
+     * Updates the blocked counts in the Info Bar.
+     */
+    window.PF.updateblockedcount = function() {
+        const appCount = document.getElementsByClassName('fbpblocked').length;
+        const extraCount = document.getElementsByClassName('fbpblockedx').length;
+        
+        const appSpan = document.getElementById('fbpblockcount');
+        const extraSpan = document.getElementById('fbpblockxcount');
+        
+        if (appSpan) appSpan.textContent = appCount;
+        if (extraSpan) extraSpan.textContent = extraCount;
+    };
+
+    /**
+     * Displays a message on a filtered post for diagnostic purposes.
+     */
+    window.PF.filtermatchmsg = function(mnode, msg) {
+        if (!mnode) return;
+        const existing = mnode.getElementsByClassName('filtermatchtext');
+        if (existing.length) {
+            existing[0].textContent = msg;
+        } else {
+            const matchspan = document.createElement('div');
+            matchspan.className = 'filtermatchtext';
+            matchspan.style.cssText = 'color: #888; font-size: 11px; padding: 4px; border-top: 1px dashed #ccc;';
+            matchspan.appendChild(document.createTextNode(msg));
+            mnode.appendChild(matchspan);
         }
     };
 
