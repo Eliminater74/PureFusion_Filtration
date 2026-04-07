@@ -5452,26 +5452,26 @@ if(photosubjectfilterlist.length) {
 	  for(i in leftColHeaderNamesArr) // add click handler for all the left column menu sections
 	    document.getElementById(leftColHeaderNamesArr[i]+'-menulink')?.addEventListener('click',toggleLeftColumnOptionsMenu,false);
 
-      document.getElementById('fbpsavesettings').addEventListener('click',fbpsavesettings,false);
-	  document.getElementById("closeoptslink").addEventListener('click',closeFBPoptions,false);
-      document.getElementById('closefbpsettings').addEventListener('click',closeFBPoptions,false);
+      document.getElementById('fbpsavesettings')?.addEventListener('click',fbpsavesettings,false);
+	  document.getElementById("closeoptslink")?.addEventListener('click',closeFBPoptions,false);
+      document.getElementById('closefbpsettings')?.addEventListener('click',closeFBPoptions,false);
 
-      document.getElementById('exportsettingslink').addEventListener('click',exportsettingsbasic,false);
-      document.getElementById('importsettingslink').addEventListener('click',importsettingsbasic,false);
-	  document.getElementById('fbpresetlink').addEventListener('click',resetfbpsettings,false);
+      document.getElementById('exportsettingslink')?.addEventListener('click',exportsettingsbasic,false);
+      document.getElementById('importsettingslink')?.addEventListener('click',importsettingsbasic,false);
+	  document.getElementById('fbpresetlink')?.addEventListener('click',resetfbpsettings,false);
 
-	  document.getElementById('custextheader').addEventListener('click',hideotherdivs,false);
-	  document.getElementById('autohideheader').addEventListener('click',hideotherdivs,false);
-	  document.getElementById('friendwhitelistheader').addEventListener('click',hideotherdivs,false);
+	  document.getElementById('custextheader')?.addEventListener('click',hideotherdivs,false);
+	  document.getElementById('autohideheader')?.addEventListener('click',hideotherdivs,false);
+	  document.getElementById('friendwhitelistheader')?.addEventListener('click',hideotherdivs,false);
 
-	  document.getElementById('friendwhitelistheader').addEventListener('click',showfriendwhitelistbox,false);
+	  document.getElementById('friendwhitelistheader')?.addEventListener('click',showfriendwhitelistbox,false);
 	  document.getElementById('appwhitelistheader')?.addEventListener('click',hideotherdivs,false);
-	  document.getElementById('custcssheader').addEventListener('click',hideotherdivs,false);
+	  document.getElementById('custcssheader')?.addEventListener('click',hideotherdivs,false);
 
-	  document.getElementById('fontpreview').addEventListener('click',showfontpreview,false);
-	  document.getElementById('fbpwebfont').addEventListener('change',showfontpreview,false);
+	  document.getElementById('fontpreview')?.addEventListener('click',showfontpreview,false);
+	  document.getElementById('fbpwebfont')?.addEventListener('change',showfontpreview,false);
 
-	  document.getElementById('reactionselect').addEventListener('change',reactionselect,false);
+	  document.getElementById('reactionselect')?.addEventListener('change',reactionselect,false);
 
 	  // fix alternating colours on leftcolumn links section
 	  var x=document.getElementById('leftcolopts').getElementsByTagName('table')[0].getElementsByTagName('tr'); for(i=1;i<x.length;i++) {if((i!=2)&&(i!=3)) if(i%2) x[i].setAttribute('style','background-color:#ECEFF5 !important')};

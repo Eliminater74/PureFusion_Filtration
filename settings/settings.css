@@ -68,83 +68,89 @@
   border-right: 1px solid var(--pf-border-dark) !important;
 }
 
-.pf-cat-item {
-  padding: 12px 25px !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
+/* Close Button Bridge */
+.pf-close-btn {
+  background: none !important;
+  border: none !important;
+  font-size: 28px !important;
   cursor: pointer !important;
-  transition: all 0.2s !important;
-  opacity: 0.7 !important;
   color: inherit !important;
+  opacity: 0.4 !important;
+  padding: 0 10px !important;
+  transition: opacity 0.2s !important;
+  line-height: 1 !important;
 }
 
-.pf-cat-item:hover {
+.pf-close-btn:hover {
   opacity: 1 !important;
-  background: rgba(0, 120, 255, 0.1) !important;
-}
-
-.pf-cat-item.active {
-  opacity: 1 !important;
-  font-weight: 700 !important;
-  color: var(--pf-primary) !important;
-  border-left: 3px solid var(--pf-primary) !important;
-  background: rgba(0, 120, 255, 0.05) !important;
 }
 
 .pf-main {
   flex: 1 !important;
   overflow-y: auto !important;
-  padding: 20px 30px !important;
+  padding: 25px 35px !important;
   scroll-behavior: smooth !important;
+  display: flex !important;
+  flex-direction: column !important;
 }
 
-/* AGGRESSIVE LEGACY TABLE OVERRIDES */
+.table-scroll-wrapper {
+  overflow-x: auto !important;
+  width: 100% !important;
+  margin-top: 10px !important;
+}
+
 #fbp_options_table {
-  border-collapse: collapse !important;
+  border-collapse: separate !important;
+  border-spacing: 0 8px !important;
   width: 100% !important;
   color: inherit !important;
 }
 
-#fbp_options_table tr {
-  background-color: transparent !important;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
-}
-
+/* AGGRESSIVE DARK MODE OVERRIDES */
 .pf-dark #fbp_options_table tr {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  background-color: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
 }
 
-#fbp_options_table td {
-  padding: 10px 5px !important;
-  color: inherit !important;
-  font-size: 13px !important;
-  vertical-align: middle !important;
+.pf-dark #fbp_options_table td {
+  color: rgba(255, 255, 255, 0.9) !important;
 }
 
-#fbp_options_table a {
-  color: var(--pf-primary) !important;
-  text-decoration: none !important;
+.pf-dark #fbp_options_table b, 
+.pf-dark #fbp_options_table strong {
+  color: #fff !important;
 }
 
-#fbp_options_table a:hover {
-  text-decoration: underline !important;
-}
-
-#fbp_options_table b {
-  font-weight: 700 !important;
-}
-
-/* Dark Mode specific table overrides */
 .pf-dark #fbp_options_table tr[style*="background-color:lightgrey"],
 .pf-dark #fbp_options_table tr[style*="background-color:#ECEFF5"],
-.pf-dark #fbp_options_table tr[style*="background-color: whitesmoke"] {
-  background-color: rgba(255, 255, 255, 0.03) !important;
+.pf-dark #fbp_options_table tr[style*="background-color: whitesmoke"],
+.pf-dark #fbp_options_table tr[style*="background-color:white"],
+.pf-dark #fbp_options_table tr[style*="background-color:#fff"] {
+  background-color: rgba(255, 255, 255, 0.04) !important;
 }
 
-.pf-dark #fbp_options_table label,
-.pf-dark #fbp_options_table span,
-.pf-dark #fbp_options_table div {
-  color: var(--pf-text-dark) !important;
+.pf-cat-item {
+  padding: 14px 25px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  opacity: 0.5 !important;
+  color: inherit !important;
+  border-left: 4px solid transparent !important;
+}
+
+.pf-cat-item:hover {
+  opacity: 0.8 !important;
+  background: rgba(0, 120, 255, 0.05) !important;
+}
+
+.pf-cat-item.active {
+  opacity: 1 !important;
+  color: var(--pf-primary) !important;
+  border-left-color: var(--pf-primary) !important;
+  background: rgba(0, 120, 255, 0.08) !important;
 }
 
 .pf-header {
