@@ -58,7 +58,7 @@ function buildSettingsHTML(config) {
               </label>
             </div>
             <!-- Identity bridge for legacy close logic -->
-            <button id="closeoptslink" class="pf-close-btn">&times;</button>
+            <button id="closefbpsettings_top" class="pf-close-btn">&times;</button>
           </div>
         </div>
 
@@ -143,12 +143,22 @@ function attachModernUIListeners() {
   if (closeTop) {
     closeTop.addEventListener('click', (e) => {
       e.preventDefault();
-      const cancelBtn = document.getElementById('closefbpsettings');
-      if (cancelBtn) cancelBtn.click();
+      settingsDiv.style.display = 'none';
+      if (PF.debug) console.log('PF: Settings closed via top button');
     });
   }
 
-  // 4. Category Switching
+  // 4. Cancel Button
+  const cancelBtn = document.getElementById('closefbpsettings');
+  if (cancelBtn) {
+    cancelBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      settingsDiv.style.display = 'none';
+      if (PF.debug) console.log('PF: Settings closed via cancel button');
+    });
+  }
+
+  // 5. Category Switching
   const catItems = document.querySelectorAll('.pf-cat-item');
   catItems.forEach(item => {
     item.addEventListener('click', () => {

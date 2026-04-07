@@ -2212,86 +2212,81 @@ function fbppopulateprefs() {
     }
   }
   if(fbpoptsobj.customtextfilter && fbpoptsobj.customtextfilter.length) {
-	document.getElementById('custextta').value=fbpoptsobj.customtextfilter.replace(/\,/g,"\n").replace(/&#44;/g,','); // replace comma placeholders with actual commas
-	//console.log(fbpoptsobj.customtextfilter);
+	if (document.getElementById('custextta')) document.getElementById('custextta').value=fbpoptsobj.customtextfilter.replace(/\,/g,"\n").replace(/&#44;/g,','); // replace comma placeholders with actual commas
   }
   else
-    document.getElementById('custextta').value='';
+    if (document.getElementById('custextta')) document.getElementById('custextta').value='';
 
   if((typeof(fbpoptsobj.autohidefilter) != 'undefined') && fbpoptsobj.autohidefilter && fbpoptsobj.autohidefilter.length) {
-	document.getElementById('autohideta').value=fbpoptsobj.autohidefilter.replace(/\,/g,"\n").replace(/&#44;/g,','); // replace comma placeholders with actual commas
+	if (document.getElementById('autohideta')) document.getElementById('autohideta').value=fbpoptsobj.autohidefilter.replace(/\,/g,"\n").replace(/&#44;/g,','); // replace comma placeholders with actual commas
   }
   else
-    document.getElementById('autohideta').value='';
+    if (document.getElementById('autohideta')) document.getElementById('autohideta').value='';
 
   if(fbpoptsobj.userappwhitelist && fbpoptsobj.userappwhitelist.length) {
-	//document.getElementById('appwhitelistta').value=fbpoptsobj.userappwhitelist.replace(/\,/g,"\n");
-	document.getElementById('appwhitelistta').value=fbpoptsobj.userappwhitelist.replace(/\,/g,"\n").replace(/&#44;/g,','); // replace comma placeholders with actual commas
-	//unsafeWindow.console.log(fbpoptsobj.userappwhitelist);
+	if (document.getElementById('appwhitelistta')) document.getElementById('appwhitelistta').value=fbpoptsobj.userappwhitelist.replace(/\,/g,"\n").replace(/&#44;/g,','); // replace comma placeholders with actual commas
   }
   else {
-	document.getElementById('appwhitelistta').value='';
+	if (document.getElementById('appwhitelistta')) document.getElementById('appwhitelistta').value='';
   }
 
   if(fbpoptsobj.fontsize)
-    document.getElementById('fontsize').value=fbpoptsobj.fontsize;
+    if (document.getElementById('fontsize')) document.getElementById('fontsize').value=fbpoptsobj.fontsize;
 
   if(fbpoptsobj.fontcolour)
-    document.getElementById('fontcolour').value=fbpoptsobj.fontcolour;
+    if (document.getElementById('fontcolour')) document.getElementById('fontcolour').value=fbpoptsobj.fontcolour;
 
   if(fbpoptsobj.fontbgcolour)
-    document.getElementById('fontbgcolour').value=fbpoptsobj.fontbgcolour;
+    if (document.getElementById('fontbgcolour')) document.getElementById('fontbgcolour').value=fbpoptsobj.fontbgcolour;
 
   if(fbpoptsobj.fontbgcolour)
-    document.getElementById('linkcolour').value=fbpoptsobj.linkcolour;
+    if (document.getElementById('linkcolour')) document.getElementById('linkcolour').value=fbpoptsobj.linkcolour;
 
   /*if(fbpoptsobj.notificationsbgcolour)
     document.getElementById('notificationsbgcolour').value=fbpoptsobj.notificationsbgcolour;
   */
 
   if(fbpoptsobj.fbpfont)
-    document.getElementById('fbpfont').value=fbpoptsobj.fbpfont;
+    if (document.getElementById('fbpfont')) document.getElementById('fbpfont').value=fbpoptsobj.fbpfont;
 
   if(fbpoptsobj.fbpwebfont && fbpoptsobj.fbpwebfont.length){
     var wfsel=document.getElementById('fbpwebfont');
-	var wfregex = new RegExp("^" +fbpoptsobj.fbpwebfont + "$");
-	for (i=0;i<wfsel.options.length;i++) {
-	  if(wfsel.options[i].text.match(wfregex))
-	    wfsel.options[i].setAttribute('Selected','true');
+	if (wfsel) {
+	  var wfregex = new RegExp("^" +fbpoptsobj.fbpwebfont + "$");
+	  for (var i=0;i<wfsel.options.length;i++) {
+	    if(wfsel.options[i].text.match(wfregex))
+	      wfsel.options[i].setAttribute('Selected','true');
+	  }
+	  wfsel=null;
 	}
-	wfsel=null;
   }
 
   if(fbpoptsobj.backgroundimage)
-    document.getElementById('backgroundimage').value=fbpoptsobj.backgroundimage;
+    if (document.getElementById('backgroundimage')) document.getElementById('backgroundimage').value=fbpoptsobj.backgroundimage;
 
   if(fbpoptsobj.flogoimage)
-    document.getElementById('flogoimage').value=fbpoptsobj.flogoimage;
-
-  //if(fbpoptsobj.topnavimage)
-  //  document.getElementById('topnavimage').value=fbpoptsobj.topnavimage;
+    if (document.getElementById('flogoimage')) document.getElementById('flogoimage').value=fbpoptsobj.flogoimage;
 
   if(fbpoptsobj.topnavcolour)
-    document.getElementById('topnavcolour').value=fbpoptsobj.topnavcolour;
+    if (document.getElementById('topnavcolour')) document.getElementById('topnavcolour').value=fbpoptsobj.topnavcolour;
 
   if(fbpoptsobj.topnavfontcolour)
-    document.getElementById('topnavfontcolour').value=fbpoptsobj.topnavfontcolour;
+    if (document.getElementById('topnavfontcolour')) document.getElementById('topnavfontcolour').value=fbpoptsobj.topnavfontcolour;
 
   if((typeof(fbpoptsobj.fbpcustomcss) != 'undefined') && fbpoptsobj.fbpcustomcss) {
-	document.getElementById('custcssta').value=fbpoptsobj.fbpcustomcss;
-	//unsafeWindow.console.log(fbpoptsobj.fbpcustomcss);
+	if (document.getElementById('custcssta')) document.getElementById('custcssta').value=fbpoptsobj.fbpcustomcss;
   }
   else
-    document.getElementById('custcssta').value='';
+    if (document.getElementById('custcssta')) document.getElementById('custcssta').value='';
 
   if(fbpoptsobj.reactionsimagepack)
-    document.getElementById('reactionsimagepack').value=fbpoptsobj.reactionsimagepack;
+    if (document.getElementById('reactionsimagepack')) document.getElementById('reactionsimagepack').value=fbpoptsobj.reactionsimagepack;
 
   if(fbpoptsobj.customphotoblocklist)
-    document.getElementById('customphotoblocklist').value=fbpoptsobj.customphotoblocklist;
+    if (document.getElementById('customphotoblocklist')) document.getElementById('customphotoblocklist').value=fbpoptsobj.customphotoblocklist;
 
   if(!langCode.match(/^en/))
-    document.getElementById("localeproblem").innerHTML="Please note: Your Facebook language setting is: \"<span style='color:black'>" + langCode + "</span>\". If you want FBP's built in options to work correctly <br/>You should <a target='_blank' href='https://www.facebook.com/settings?tab=language'>change your language setting to English (UK or US)</a>. If you dont want to change language, you can create your own newsfeed filters in your own language with the 'Text Filter' box below.";
+    if (document.getElementById("localeproblem")) document.getElementById("localeproblem").innerHTML="Please note: Your Facebook language setting is: \"<span style='color:black'>" + langCode + "</span>\". If you want FBP's built in options to work correctly <br/>You should <a target='_blank' href='https://www.facebook.com/settings?tab=language'>change your language setting to English (UK or US)</a>. If you dont want to change language, you can create your own newsfeed filters in your own language with the 'Text Filter' box below.";
   /*
   if(document.getElementById(newdesignid) && !document.getElementById('newfbdesignmsg')){ // if new facebook design
 	if(document.getElementById("localeproblem").textContent.length)
