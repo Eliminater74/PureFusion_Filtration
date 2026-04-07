@@ -1,0 +1,16 @@
+{
+  "name": "fluff-busting-purity",
+  "version": "38.4.1",
+  "description": "F.B Purity cleans up & customises Facebook, letting you filter out the junk you dont want to see",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "author": "Steve Fernandez",
+  "license": "ISC",
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.4.0",
+    "vite": "^8.0.5"
+  }
+}
