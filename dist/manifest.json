@@ -7,7 +7,7 @@
   "author": "Purefusion Tools",
   "homepage_url": "https://www.fbpurity.com",
   "action": {
-    "default_icon": "fbp-16x16.png",
+    "default_icon": "purefusion-logo.png",
     "default_popup": "fbp-info.html",
     "default_title": "Purefusion Filtration"
   },
@@ -48,9 +48,9 @@
     "https://www.fbpurity.com/*"
   ],
   "icons": {
-    "16": "fbp-16x16.png",
-    "48": "fbp-48x48.png",
-    "128": "fbp-128x128.png"
+    "16": "purefusion-logo.png",
+    "48": "purefusion-logo.png",
+    "128": "purefusion-logo.png"
   },
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo454djQEGeIL8sCvF1xMOiwOyNvdwT+8O3iqSVraOXw90gAW1GDVwHm8hm6YD/4K9boUDjvYcv47WmilNbg+IRimJ9NlwnXHMZmXKr9QKPbWezzJWjz3MMerqjzL0nx60SC2Xo8G9QS7HAod4fBgs7iKyckYlD68NY8D8bsjTW3nH+hDXtKqQrgBn+KSfbZveZDOpluaX+tjWBwG7dwX0rch1ENL3sRQzsmgVkzuHcgUPnn6rYP8We9tiWvOavYDtWZyYh52qb1++0d84ABVp1eoQOX8/n9ETcSDrEYfqiszciGMHfBp7PgHXGsg0efmBQCIoIbLjmDkR471tb7xoQIDAQAB",
   "permissions": [
