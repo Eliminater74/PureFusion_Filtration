@@ -242,3 +242,12 @@ PF.fbpoptsobjinit = function() {
 
   Object.assign(PF.fbpoptsobj, defaults);
 };
+
+// Global Bridges for Modern Content Script
+window.initStorage = async function() {
+    return PF.fbpgetprefs();
+};
+
+window.getOptions = async function() {
+    return PF.fbpoptsobj;
+};

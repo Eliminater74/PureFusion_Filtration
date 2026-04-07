@@ -160,3 +160,19 @@ PF.closeFBPoptions = function(ev) {
   var div = document.getElementById('fbpoptsdiv');
   if (div) div.style.display = 'none';
 };
+
+/**
+ * Handle clicking "Show" for app blocks in info bar
+ */
+window.PF.fbpshowblocked = function() {
+  if (PF.debug) console.log('PF: Showing blocked app posts');
+  document.querySelectorAll('.fbpblocked').forEach(el => el.style.display = 'block');
+};
+
+/**
+ * Handle clicking "Show" for extra blocks in info bar
+ */
+window.PF.fbpshowblockedx = function() {
+  if (PF.debug) console.log('PF: Showing blocked extra posts');
+  document.querySelectorAll('.fbpblockedx').forEach(el => el.style.display = 'block');
+};

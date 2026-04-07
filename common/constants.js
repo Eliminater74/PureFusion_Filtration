@@ -24,6 +24,11 @@ PF.leftrailcode = "#ssrb_left_rail_start+div";
 PF.leftrailcode2 = 'div[role="banner"]+div+div[data-isanimatedlayout]';
 PF.leftrailcode3 = 'div[role="banner"]+div';
 PF.individualpostdomquery = "div[aria-posinset]";
+PF.NEW_DESIGN_ID = "mount_0_0";
+PF.CONSTANTS = {
+  INDIVIDUAL_POST_DOM_QUERY: "div[aria-posinset]",
+  NEW_DESIGN_ID: "mount_0_0"
+};
 
 PF.AD_LANG_MAP = {
   "af_ZA": ["Geborg", "Adverteerderskakel"],

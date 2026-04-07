@@ -26,6 +26,7 @@
          "common/storage.js",
          "ui/legacy-builder.js",
          "ui/legacy-events.js",
+         "ui/info-bar.js",
          "ui/ui-init.js",
          "functions/filtering.js",
          "functions/sponsored-detector.js",
