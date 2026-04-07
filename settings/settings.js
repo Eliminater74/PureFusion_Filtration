@@ -12,9 +12,6 @@ const FBP_TIPS = [
   'Donations help keep the Purefusion Filtration project alive, <a href="https://donate.fbpurity.com">Please show your support and Donate</a>.'
 ];
 
-/**
- * Builds the settings box HTML
- */
 function buildSettingsHTML(config) {
   const {
     version,
@@ -91,9 +88,6 @@ function buildSettingsHTML(config) {
   `;
 }
 
-/**
- * Attaches modern UI logic (theme toggle, search, etc)
- */
 function attachModernUIListeners() {
   const settingsDiv = document.getElementById('fbpoptsdiv');
   const searchInput = document.getElementById('pf-search');
@@ -147,3 +141,7 @@ function attachModernUIListeners() {
     });
   });
 }
+
+// Expose to global window object for legacy and entry scripts
+window.pf_buildSettingsHTML = buildSettingsHTML;
+window.pf_attachModernUIListeners = attachModernUIListeners;

@@ -4,9 +4,6 @@
  * Purefusion Filtration - Modernized Entry Point
  */
 
-// Expose modern UI builder to the legacy script environment
-window.pf_buildSettingsHTML = buildSettingsHTML;
-window.pf_attachModernUIListeners = attachModernUIListeners;
 
 async function init() {
   console.log('[Purefusion Filtration] Initializing modern entry point...');
