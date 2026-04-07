@@ -5,7 +5,8 @@ window.PF = window.PF || {};
 var PF = window.PF;
 PF.optsdiv = PF.optsdiv || document.createElement('div');
 PF.optsdiv.id = 'fbpoptsdiv';
-PF.fbpOptsInsertPointQuery = PF.fbpOptsInsertPointQuery || 'div[role="main"]';
+PF.optsdiv.style.cssText = "position: absolute !important; z-index: 10001 !important; background: white; border: 1px solid #ccc; box-shadow: 0 4px 12px rgba(0,0,0,0.3);";
+PF.fbpOptsInsertPointQuery = PF.fbpOptsInsertPointQuery || 'div[role="main"], div[role="feed"], #content';
 
 PF.fbptoggleopts = function(e) {
     if (e) e.preventDefault();
@@ -48,6 +49,7 @@ PF.fbptoggleopts = function(e) {
             div.style.display = 'none';
         } else {
             div.style.display = 'block';
+            div.style.zIndex = "10001";
             window.scrollTo(0, 0);
         }
     }

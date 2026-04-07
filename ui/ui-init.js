@@ -19,7 +19,7 @@
         const FBP_LOGO_URL = chrome.runtime.getURL('purefusion-logo.png');
         const FBPBUTTCONTAINER = document.createElement('div');
         FBPBUTTCONTAINER.id = "FBP_BUTTON_WRAPPER";
-        FBPBUTTCONTAINER.style.cssText = "display: flex !important; align-items: center !important; height: 100% !important; margin: 0 4px !important;";
+        FBPBUTTCONTAINER.style.cssText = "display: flex !important; align-items: center !important; height: 100% !important; margin: 0 4px !important; order: 99 !important;";
         
         FBPBUTTCONTAINER.innerHTML = `
             <a id="FBPBUTT" href="#" title="Purefusion Filtration Options" style="display: flex !important; align-items: center !important; justify-content: center !important; width: 40px !important; height: 40px !important; border-radius: 50% !important; background: var(--secondary-button-background) !important; transition: background 0.2s !important; overflow: hidden !important; border: 1px solid rgba(255,255,255,0.1) !important;">
@@ -27,38 +27,25 @@
             </a>
         `;
 
-        let attempts = 0;
         const waitforheader = window.setInterval(() => {
-            attempts++;
-            if (PF.debug) console.log('PF: Searching for Header (Attempt ' + attempts + ')...');
+            if (PF.debug) console.log('PF: Searching for Far-Right Header container...');
             
-            // Comprehensive Selectors for Right-Hand Header
-            const rightNav = document.querySelector('div[role="banner"] div[role="navigation"]') || 
-                           document.querySelector('div[role="banner"] span[style*="justify-content: flex-end"]') ||
-                           document.querySelector('div[aria-label="Facebook"][role="banner"] > div > div:nth-child(3)') ||
+            // Robust Modern Selector for the "Jewels" section
+            const rightNav = document.querySelector('div[role="banner"] > div > div:last-child') || 
+                           document.querySelector('div[role="banner"] [role="navigation"]') ||
                            document.querySelector('div[role="banner"] div[aria-label="Account"]') ||
-                           document.querySelector('div[role="banner"] [aria-label*="Notification"]') ||
-                           document.querySelector('div[role="banner"] [aria-label*="Messenger"]');
+                           document.querySelector('div[role="banner"] [aria-label*="Notification"]')?.parentNode;
             
             if (rightNav) {
                 window.clearInterval(waitforheader);
-                if (PF.debug) console.log('PF: Header found. Injecting button.');
+                if (PF.debug) console.log('PF: Header found. Injecting button to Far Right.');
+                
                 if (!document.getElementById('FBPBUTT')) {
-                    // Inject at the beginning of the right-hand nav section
-                    rightNav.prepend(FBPBUTTCONTAINER);
+                    // Put it at the very end of the jewels
+                    rightNav.appendChild(FBPBUTTCONTAINER);
                     PF.attachButtListener();
                 }
                 return;
-            }
-
-            // Fallback: After 10 seconds, use a fixed position on the FAR RIGHT
-            if (attempts > 10) {
-                window.clearInterval(waitforheader);
-                if (PF.debug) console.warn('PF: Header not found. Using far-right fixed-position fallback.');
-                // Positioned on the right, near existing controls
-                FBPBUTTCONTAINER.style.cssText = "position: fixed !important; top: 10px !important; right: 85px !important; z-index: 9999 !important; background: #242526 !important; border-radius: 50% !important; box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important; padding: 2px !important; border: 1px solid rgba(255,255,255,0.1) !important;";
-                document.body.appendChild(FBPBUTTCONTAINER);
-                PF.attachButtListener();
             }
         }, 1000);
     };

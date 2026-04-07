@@ -18,7 +18,17 @@
         if (!currentItem) return false;
 
         try {
-            // New Oct 2025 Sponsored Post detection code (Object Tags)
+            // 1. HIGH-PRIORITY: ARIA-Label Detection (Modern & Robust)
+            // Facebook consistently uses aria-labels for accessibility.
+            const adLabel = PF.adString || "Sponsored";
+            const sponElement = currentItem.querySelector(`[aria-label="${adLabel}"], svg[aria-label="${adLabel}"], a[aria-label="${adLabel}"]`);
+            
+            if (sponElement) {
+                window.PF.markAsAd(currentItem, "Modern ARIA-Label Style");
+                return true;
+            }
+
+            // 2. Secondary: Oct 2025 Sponsored Post detection code (Object Tags)
             const objectTagsInNode = currentItem.querySelectorAll('object');
             if (objectTagsInNode.length >= 3) {
                 const targetObject = objectTagsInNode[2];
