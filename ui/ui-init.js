@@ -27,37 +27,17 @@
             </a>
         `;
 
-        // Insert into the DOM
-        const waitforsearchbox = window.setInterval(() => {
-            if (PF.debug) console.log('PF: Searching for Facebook header/searchbox...');
-            const searchBox = document.querySelector('div[role="search"]') || 
-                            document.getElementById('searchBarClickRef') || 
-                            document.querySelector('div[role="banner"] input[type="search"]');
+            // Forced Fixed Positioning for Debugging
+            FBPBUTTCONTAINER.style.cssText = "position: fixed !important; top: 100px !important; left: 20px !important; z-index: 2147483647 !important; display: flex !important; align-items: center !important; background: #ffff00 !important; border: 3px solid #ff0000 !important; border-radius: 8px !important; padding: 10px !important; box-shadow: 0 0 15px rgba(0,0,0,0.8) !important; cursor: pointer !important;";
             
-            if (!searchBox) {
-                if (PF.debug) console.log('PF: Header not found yet...');
-                return;
+            if (PF.debug) {
+                console.log('PF: Injecting FIXED button container...', FBPBUTTCONTAINER);
             }
-            window.clearInterval(waitforsearchbox);
-            if (PF.debug) console.log('PF: Header found. Injecting button.');
-
-            if (document.getElementById('FBPBUTT')) return;
-
-            // Positioning logic for new/old design
-            const profileHeader = document.querySelector('div[role="banner"] svg[style*="height: 40px"]');
-            if (profileHeader) {
-                const target = profileHeader.parentNode.parentNode.parentNode;
-                target.insertBefore(FBPBUTTCONTAINER, target.nextSibling);
-            } else {
-                // Fallback: Inject next to the search box container
-                if (PF.debug) console.log('PF: Profile header SVG not found. using searchBox fallback.');
-                const searchContainer = searchBox.closest('div[role="search"]').parentNode;
-                if (searchContainer) {
-                    searchContainer.appendChild(FBPBUTTCONTAINER);
-                } else {
-                    searchBox.parentNode.insertBefore(FBPBUTTCONTAINER, searchBox.nextSibling);
-                }
-            }
+            
+            document.body.appendChild(FBPBUTTCONTAINER);
+            
+            // Positioning logic for new/old design (Bypassed for now to ensure visibility)
+            if (PF.debug) console.log('PF: Button injected to body (Fixed Position).');
 
             // Click listener
             const finalBtn = document.getElementById('FBPBUTT');
@@ -66,9 +46,8 @@
                     e.preventDefault();
                     if (PF.debug) console.log('PF: FBP Button Clicked');
                     window.PF.fbptoggleopts(e);
-                }, false);
             }
-        }, 1000);
+        };
     };
 
     /**
