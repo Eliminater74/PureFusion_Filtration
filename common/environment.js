@@ -68,4 +68,14 @@ var PF = window.PF;
       islocstor: PF.islocstor
     });
   }
+
+  // Language Detection & Ad String Setup
+  PF.currentlang = document.documentElement.lang || 'en_US';
+  PF.currentlang = PF.currentlang.replace('-', '_');
+  
+  const langData = PF.AD_LANG_MAP[PF.currentlang] || PF.AD_LANG_MAP['en_US'];
+  PF.adString = langData[0];
+  PF.adStringRegEx = new RegExp('^(' + langData.join('|') + ')$', 'i');
+  
+  if (PF.debug) console.log('PF: Language detection complete:', PF.currentlang, 'Ad String:', PF.adString);
 })();

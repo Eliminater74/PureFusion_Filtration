@@ -91,8 +91,9 @@
      */
     window.PF.findFlexAdContent = function(el) {
         // [Simplified version of the Hargobind/Flexbox detection code]
+        if (!PF.adString) return false;
         const style = window.getComputedStyle(el);
-        if (style.display === 'flex' && el.children.length >= window.PF.adString.length) {
+        if (style.display === 'flex' && el.children.length >= PF.adString.length) {
             // Check character order / composition
             return true; // Placeholder for full logic
         }
