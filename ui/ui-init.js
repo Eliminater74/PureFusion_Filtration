@@ -67,10 +67,13 @@
             }
 
             // Click listener
-            document.getElementById('FBPBUTT').addEventListener("click", (e) => {
-                e.preventDefault();
-                window.PF.fbptoggleopts(e);
-            }, false);
+            const finalBtn = document.getElementById('FBPBUTT');
+            if (finalBtn) {
+                finalBtn.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    window.PF.fbptoggleopts(e);
+                }, false);
+            }
             
         }, 2000);
     };
@@ -94,11 +97,14 @@
             const parent = menuTarget.parentNode;
             parent.parentNode.insertBefore(fbpMenuItem, parent);
             
-            document.getElementById('FBPOptionsMenuLink').addEventListener("click", (e) => {
-                window.PF.fbptoggleopts(e);
-                // Trigger original menu click to close it
-                document.getElementById('pageLoginAnchor')?.click();
-            }, false);
+            const menuLink = document.getElementById('FBPOptionsMenuLink');
+            if (menuLink) {
+                menuLink.addEventListener("click", (e) => {
+                    window.PF.fbptoggleopts(e);
+                    // Trigger original menu click to close it
+                    document.getElementById('pageLoginAnchor')?.click();
+                }, false);
+            }
         }
     };
 
