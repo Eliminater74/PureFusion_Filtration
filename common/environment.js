@@ -4,11 +4,9 @@
 window.PF = window.PF || {};
 
 (function() {
+  console.log('>>> [PF] environment.js loading... <<<');
   // UI related state
-  PF.debug = 0;
-  if (/#debug/.test(window.location.href)) {
-    PF.debug = 1;
-  }
+  PF.debug = 1; // FORCED DEBUG MODE FOR TROUBLESHOOTING
 
   PF.pageisreloading = 0;
   PF.newdesignid = "ssrb_root_start";

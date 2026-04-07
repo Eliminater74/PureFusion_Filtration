@@ -5,12 +5,13 @@
 
 (function(window) {
     'use strict';
+    console.log('>>> [PF] main-legacy.js loading... <<<');
 
     if (window.PF_INITIALIZED) return;
     window.PF_INITIALIZED = true;
 
     async function initPF() {
-        console.log('PF: Initializing Legacy Architecture...');
+        console.log('>>> [PF] initPF() started... <<<');
 
         // 1. Initialize Storage & Preferences
         await window.PF.fbpgetprefs();
